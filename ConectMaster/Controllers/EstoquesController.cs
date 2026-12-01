@@ -20,6 +20,9 @@ namespace ConectMaster.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Estoque>>> Get()
         {
+            if (!User.TemPermissao("Visualizar estoques"))
+                return Forbid();
+
             var estoques = await _context.Estoques
                 .AsNoTracking()
                 .OrderBy(e => e.Nome)

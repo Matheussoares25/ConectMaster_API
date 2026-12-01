@@ -31,6 +31,12 @@ namespace ConectMaster.Models.Compras
 
         public bool standby { get; set; } = false; // aguardando aprovação do gestor
 
+        [MaxLength(2000)]
+        public string? Manifestacao { get; set; }
+
+        [MaxLength(2000)]
+        public string? Contestacao { get; set; }
+
         public int Prioridade { get; set; } = 1;
 
         

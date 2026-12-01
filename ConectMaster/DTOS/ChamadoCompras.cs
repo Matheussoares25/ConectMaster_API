@@ -34,6 +34,20 @@ namespace ConectMaster.DTOS
 
     }
 
+    public sealed class ChamadoComprasManifestacaoDto
+    {
+        [Required]
+        [MaxLength(2000)]
+        public string Manifestacao { get; set; } = string.Empty;
+    }
+
+    public sealed class ChamadoComprasContestacaoDto
+    {
+        [Required]
+        [MaxLength(2000)]
+        public string Contestacao { get; set; } = string.Empty;
+    }
+
     public sealed class ChamadoComprasResponse
     {
         public int Id { get; set; }
@@ -46,6 +60,8 @@ namespace ConectMaster.DTOS
         public string Status { get; set; } = string.Empty;
         public bool Aprovado { get; set; }
         public bool standby { get; set; }
+        public string? Manifestacao { get; set; }
+        public string? Contestacao { get; set; }
         public DateTime? DataAprovacao { get; set; }
         public DateTime DataAbertura { get; set; }
         public DateTime? DataAlteracao { get; set; }

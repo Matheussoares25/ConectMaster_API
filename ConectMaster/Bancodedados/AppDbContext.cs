@@ -4,6 +4,7 @@ using ConectMaster.Models.TI;
 using ConectMaster.Models.Compras;
 using ConectMaster.Models.Financeiro;
 using ConectMaster.Models.Adversos.Acesso;
+using ConectMaster.Models.Comercial;
 
 namespace ConectMaster.Bancodedados
 {
@@ -35,112 +36,165 @@ namespace ConectMaster.Bancodedados
         public DbSet<Emails> Emails { get; set; }
         public DbSet<DpMoveis> DpMoveis { get; set; }
 
+        public DbSet<FormularioRepresentantes> FormulariosRepresentantes { get; set; }
+        public DbSet<Valvula> Valvulas { get; set; }
+        public DbSet<Frasco> Frascos { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Views>().HasData(
-                // Seed views paginas e acessos
-
-                //Ti
+                // ===== CHAMADOS TI =====
                 new Views { Id = 1, Name = "visual.abrirchamado" },
                 new Views { Id = 2, Name = "visual.historicochamados" },
-                new Views { Id = 3, Name = "visual.emailsti" },
+                new Views { Id = 9, Name = "visual.logs"},
 
-                new Views { Id = 4, Name = "visual.ordemservico" },
-                new Views { Id = 5, Name = "visual.painelcontrole" },
-                new Views { Id = 6, Name = "visual.abriruber" },
-                new Views { Id = 7, Name = "visual.geralusuarios" },
-                new Views { Id = 8, Name = "visual.permissoes" },
-                new Views { Id = 9, Name = "visual.relatorios" },
-                new Views { Id = 10, Name = "visual.logs"},
-                new Views { Id = 11, Name = "visual.configuracoes" },
-                new Views { Id = 12, Name = "visual.servicosgeral"},
-                new Views { Id = 13, Name = "visual.portaria"},
-                new Views { Id = 14, Name = "visual.estoques"},
-                new Views { Id = 15, Name = "visual.departamentos" },
+                // ===== CHAMADOS COMPRAS =====
+                new Views { Id = 15, Name = "visual.abrirchamadocompras"},
+                new Views { Id = 16, Name = "visual.historicochamadocompras"},
+                new Views { Id = 17, Name = "visual.historicostandby" },
 
-                //compras
-                new Views { Id = 16, Name = "visual.abrirchamadocompras"},
-                new Views { Id = 17, Name = "visual.historicochamadocompras"},
-                new Views { Id = 18, Name = "visual.historicostandby" },
+                // ===== CONFIGURAÇÕES E ADMIN =====
+                new Views { Id = 3, Name = "visual.ordemservico" },
+                new Views { Id = 4, Name = "visual.painelcontrole" },
+                new Views { Id = 5, Name = "visual.abriruber" },
+                new Views { Id = 6, Name = "visual.geralusuarios" },
+                new Views { Id = 7, Name = "visual.permissoes" },
+                new Views { Id = 8, Name = "visual.relatorios" },
+                new Views { Id = 10, Name = "visual.configuracoes" },
+                new Views { Id = 11, Name = "visual.servicosgeral"},
+                new Views { Id = 13, Name = "visual.estoques"},
+                new Views { Id = 14, Name = "visual.departamentos" },
 
+                // ===== PORTARIA E ACESSOS =====
+                new Views { Id = 12, Name = "visual.portaria"},
+                new Views { Id = 31, Name = "visual.portaria" },
 
-                // Views dos departamentos
-                new Views { Id = 19, Name = "visual.adm"},
-                new Views { Id = 20, Name = "visual.compras" },
-                new Views { Id = 21, Name = "visual.ti" },
-                new Views { Id = 22, Name = "visual.sgdt" },
-                new Views { Id = 23, Name = "visual.representantes" },
-                new Views { Id = 24, Name = "visual.comercial" }, 
-                new Views { Id = 25, Name = "visual.im" },
-                new Views { Id = 26, Name = "visual.limpeza" },
-                new Views { Id = 27, Name = "visual.qualidade" },
-                new Views { Id = 28, Name = "visual.pcp" },
-                new Views { Id = 29, Name = "visual.fatum" },
-                new Views { Id = 30, Name = "visual.expedicao" },
-                new Views { Id = 31, Name = "visual.estoque" },
-                new Views { Id = 32, Name = "visual.portaria" },
-                new Views { Id = 33, Name = "visual.dpmoveis" }
+                // ===== CADASTROS =====
+                new Views { Id = 33, Name = "visual.cadastroemail" },
+                new Views { Id = 34, Name = "visual.listaemails" },
+                new Views { Id = 35, Name = "visual.cadastrodpmovel" },
+                new Views { Id = 36, Name = "visual.listadpmovel" },
+                new Views { Id = 32, Name = "visual.dpmoveis" },
+
+                // ===== DEPARTAMENTOS (Acesso por Visão) =====
+                new Views { Id = 18, Name = "visual.adm"},
+                new Views { Id = 19, Name = "visual.compras" },
+                new Views { Id = 20, Name = "visual.ti" },
+                new Views { Id = 21, Name = "visual.sgdt" },
+                new Views { Id = 22, Name = "visual.representantes" },
+                new Views { Id = 23, Name = "visual.comercial" }, 
+                new Views { Id = 24, Name = "visual.im" },
+                new Views { Id = 25, Name = "visual.limpeza" },
+                new Views { Id = 26, Name = "visual.qualidade" },
+                new Views { Id = 27, Name = "visual.pcp" },
+                new Views { Id = 28, Name = "visual.fatum" },
+                new Views { Id = 29, Name = "visual.expedicao" },
+                new Views { Id = 30, Name = "visual.estoque" }
             );
 
 
 
             modelBuilder.Entity<Permissao>().HasData(
+                // ===== ACESSOS =====
+                new Permissao { Id = 46, Name = "Visualizar acessos" },
+
+                // ===== CHAMADOS COMPRAS =====
+                new Permissao { Id = 30, Name = "Abrir chamado Compras" },
+                new Permissao { Id = 32, Name = "Editar chamados Compras" },
+                new Permissao { Id = 31, Name = "Visualizar chamados Compras" },
+                new Permissao { Id = 33, Name = "Apagar chamados Compras" },
+                new Permissao { Id = 34, Name = "Aprovar chamados e cotacao Compras" },
+
+                // ===== CHAMADOS TI =====
                 new Permissao { Id = 1, Name = "Visualizar chamados" },
                 new Permissao { Id = 2, Name = "Criar chamados" },
                 new Permissao { Id = 3, Name = "Editar chamados" },
                 new Permissao { Id = 4, Name = "Apagar chamados" },
 
-                new Permissao { Id = 5, Name = "Visualizar permissoes" },
-                new Permissao { Id = 6, Name = "Criar permissoes" },
-                new Permissao { Id = 7, Name = "Editar permissoes" },
-                new Permissao { Id = 8, Name = "Apagar permissoes" },
+                // ===== COMERCIAL - FORMULÁRIOS REPRESENTANTES =====
+                new Permissao { Id = 50, Name = "Visualizar formulários representantes" },
+                new Permissao { Id = 51, Name = "Criar formulários representantes" },
+                new Permissao { Id = 52, Name = "Editar formulários representantes" },
+                new Permissao { Id = 53, Name = "Apagar formulários representantes" },
 
-                new Permissao { Id = 9, Name = "Visualizar perfis" },
-                new Permissao { Id = 10, Name = "Criar perfis" },
-                new Permissao { Id = 11, Name = "Editar perfis" },
-                new Permissao { Id = 12, Name = "Apagar perfis" },
+                // ===== COMERCIAL - VÁLVULAS =====
+                new Permissao { Id = 54, Name = "Visualizar válvulas" },
+                new Permissao { Id = 55, Name = "Criar válvulas" },
+                new Permissao { Id = 56, Name = "Editar válvulas" },
+                new Permissao { Id = 57, Name = "Apagar válvulas" },
 
-                new Permissao { Id = 13, Name = "Visualizar usuarios" },
-                new Permissao { Id = 14, Name = "Criar Usuario" },
-                new Permissao { Id = 15, Name = "Editar usuarios" },
-                new Permissao { Id = 16, Name = "Apagar usuarios" },
+                // ===== COMERCIAL - FRASCOS =====
+                new Permissao { Id = 58, Name = "Visualizar frascos" },
+                new Permissao { Id = 59, Name = "Criar frascos" },
+                new Permissao { Id = 60, Name = "Editar frascos" },
+                new Permissao { Id = 61, Name = "Apagar frascos" },
 
-                new Permissao { Id = 17, Name = "Visualizar perfilviews" },
-                new Permissao { Id = 18, Name = "Criar usuarioviews" },
-                new Permissao { Id = 19, Name = "Apagar perfilviews" },
-                new Permissao { Id = 20, Name = "Apagar usuarioviws" },
-
-                new Permissao { Id = 21, Name = "Visualizar views" },
-                new Permissao { Id = 22, Name = "Criar servico"},
-                new Permissao { Id = 23, Name = "Visualizar servicos" },
-                new Permissao { Id = 24, Name = "Autorizar ou Negar OS" },
-
-                new Permissao { Id = 25, Name = "Visualizar estoques"},
-
-
+                // ===== DEPARTAMENTOS =====
                 new Permissao { Id = 26, Name = "Visualizar departamentos" },
                 new Permissao { Id = 27, Name = "Criar departamentos" },
                 new Permissao { Id = 28, Name = "Editar departamentos" },
                 new Permissao { Id = 29, Name = "Apagar departamentos" },
 
-                new Permissao { Id = 30, Name = "Abrir chamado Compras" },
-                new Permissao { Id = 31, Name = "Visualizar chamados Compras" },
-                new Permissao { Id = 32, Name = "Editar chamados Compras" },
-                new Permissao { Id = 33, Name = "Apagar chamados Compras" },
-                new Permissao { Id = 34, Name = "Aprovar chamados e cotacao Compras" },
-                new Permissao { Id = 35, Name = "Inserir veiculo" },
-                new Permissao { Id = 36, Name = "Editar veiculo" },
-                new Permissao { Id = 37, Name = "Apagar veiculo" },
+                // ===== DP MOVEIS =====
+                new Permissao { Id = 42, Name = "Visualizar DpMoveis" },
+                new Permissao { Id = 43, Name = "Criar DpMoveis" },
+                new Permissao { Id = 44, Name = "Editar DpMoveis" },
+                new Permissao { Id = 45, Name = "Apagar DpMoveis" },
+
+                // ===== EMAILS =====
                 new Permissao { Id = 38, Name = "Visualizar emails" },
                 new Permissao { Id = 39, Name = "Criar emails" },
                 new Permissao { Id = 40, Name = "Editar emails" },
                 new Permissao { Id = 41, Name = "Apagar emails" },
-                new Permissao { Id = 42, Name = "Visualizar DpMoveis" },
-                new Permissao { Id = 43, Name = "Criar DpMoveis" },
-                new Permissao { Id = 44, Name = "Editar DpMoveis" },
-                new Permissao { Id = 45, Name = "Apagar DpMoveis" }
+
+                // ===== ESTOQUES =====
+                new Permissao { Id = 25, Name = "Visualizar estoques"},
+                new Permissao { Id = 47, Name = "Visualizar itens estoque"},
+
+                // ===== LOGS =====
+                new Permissao { Id = 48, Name = "Visualizar logs"},
+
+                // ===== PERMISSÕES =====
+                new Permissao { Id = 5, Name = "Visualizar permissoes" },
+                new Permissao { Id = 6, Name = "Criar permissoes" },
+                new Permissao { Id = 7, Name = "Editar permissoes" },
+                new Permissao { Id = 8, Name = "Apagar permissoes" },
+
+                // ===== PERFIS =====
+                new Permissao { Id = 9, Name = "Visualizar perfis" },
+                new Permissao { Id = 10, Name = "Criar perfis" },
+                new Permissao { Id = 11, Name = "Editar perfis" },
+                new Permissao { Id = 12, Name = "Apagar perfis" },
+
+                // ===== PERFIL PERMISSÕES =====
+                new Permissao { Id = 49, Name = "Criar formularios" },
+
+                // ===== PERFIL VIEWS =====
+                new Permissao { Id = 17, Name = "Visualizar perfilviews" },
+                new Permissao { Id = 18, Name = "Criar usuarioviews" },
+                new Permissao { Id = 19, Name = "Apagar perfilviews" },
+                new Permissao { Id = 20, Name = "Apagar usuarioviws" },
+
+                // ===== SERVIÇOS =====
+                new Permissao { Id = 22, Name = "Criar servico"},
+                new Permissao { Id = 23, Name = "Visualizar servicos" },
+                new Permissao { Id = 24, Name = "Autorizar ou Negar OS" },
+
+                // ===== USUÁRIOS =====
+                new Permissao { Id = 13, Name = "Visualizar usuarios" },
+                new Permissao { Id = 14, Name = "Criar Usuario" },
+                new Permissao { Id = 15, Name = "Editar usuarios" },
+                new Permissao { Id = 16, Name = "Apagar usuarios" },
+
+                // ===== VEÍCULOS =====
+                new Permissao { Id = 35, Name = "Inserir veiculo" },
+                new Permissao { Id = 36, Name = "Editar veiculo" },
+                new Permissao { Id = 37, Name = "Apagar veiculo" },
+
+                // ===== VIEWS =====
+                new Permissao { Id = 21, Name = "Visualizar views" }
             );
 
             // Seed perfil Administrador
@@ -160,33 +214,36 @@ namespace ConectMaster.Bancodedados
                 new PerfilPermissao { Id = 2, PerfilId = 1, PermissaoId = 2 },
                 new PerfilPermissao { Id = 3, PerfilId = 1, PermissaoId = 3 },
                 new PerfilPermissao { Id = 4, PerfilId = 1, PermissaoId = 4 },
-                new PerfilPermissao { Id = 8, PerfilId = 1, PermissaoId = 5 },
-                new PerfilPermissao { Id = 9, PerfilId = 1, PermissaoId = 6 },
-                new PerfilPermissao { Id = 10, PerfilId = 1, PermissaoId = 7 },
-                new PerfilPermissao { Id = 11, PerfilId = 1, PermissaoId = 8 },
-                new PerfilPermissao { Id = 12, PerfilId = 1, PermissaoId = 9 },
-                new PerfilPermissao { Id = 13, PerfilId = 1, PermissaoId = 10 },
-                new PerfilPermissao { Id = 14, PerfilId = 1, PermissaoId = 11 },
-                new PerfilPermissao { Id = 15, PerfilId = 1, PermissaoId = 12 },
-                new PerfilPermissao { Id = 16, PerfilId = 1, PermissaoId = 13 },
-                new PerfilPermissao { Id = 17, PerfilId = 1, PermissaoId = 14 },
-                new PerfilPermissao { Id = 18, PerfilId = 1, PermissaoId = 15 },
-                new PerfilPermissao { Id = 19, PerfilId = 1, PermissaoId = 16 },
-                new PerfilPermissao { Id = 20, PerfilId = 1, PermissaoId = 17 },
-                new PerfilPermissao { Id = 21, PerfilId = 1, PermissaoId = 18 },
-                new PerfilPermissao { Id = 22, PerfilId = 1, PermissaoId = 19 },
-                new PerfilPermissao { Id = 23, PerfilId = 1, PermissaoId = 20 },
-                new PerfilPermissao { Id = 24, PerfilId = 1, PermissaoId = 21 },
-                new PerfilPermissao { Id = 25, PerfilId = 1, PermissaoId = 22 },
-                new PerfilPermissao { Id = 26, PerfilId = 1, PermissaoId = 23 },
-                new PerfilPermissao { Id = 27, PerfilId = 1, PermissaoId = 24 },
-                new PerfilPermissao { Id = 28, PerfilId = 1, PermissaoId = 25 },
-                new PerfilPermissao { Id = 29, PerfilId = 1, PermissaoId = 26 },
-                new PerfilPermissao { Id = 30, PerfilId = 1, PermissaoId = 27 },
-                new PerfilPermissao { Id = 31, PerfilId = 1, PermissaoId = 28 },
-                new PerfilPermissao { Id = 32, PerfilId = 1, PermissaoId = 29 },
-                new PerfilPermissao { Id = 33, PerfilId = 1, PermissaoId = 30 },
-                new PerfilPermissao { Id = 34, PerfilId = 1, PermissaoId = 31 },
+                new PerfilPermissao { Id = 5, PerfilId = 1, PermissaoId = 5 },
+                new PerfilPermissao { Id = 6, PerfilId = 1, PermissaoId = 6 },
+                new PerfilPermissao { Id = 7, PerfilId = 1, PermissaoId = 7 },
+                new PerfilPermissao { Id = 8, PerfilId = 1, PermissaoId = 8 },
+                new PerfilPermissao { Id = 9, PerfilId = 1, PermissaoId = 9 },
+                new PerfilPermissao { Id = 10, PerfilId = 1, PermissaoId = 10 },
+                new PerfilPermissao { Id = 11, PerfilId = 1, PermissaoId = 11 },
+                new PerfilPermissao { Id = 12, PerfilId = 1, PermissaoId = 12 },
+                new PerfilPermissao { Id = 13, PerfilId = 1, PermissaoId = 13 },
+                new PerfilPermissao { Id = 14, PerfilId = 1, PermissaoId = 14 },
+                new PerfilPermissao { Id = 15, PerfilId = 1, PermissaoId = 15 },
+                new PerfilPermissao { Id = 16, PerfilId = 1, PermissaoId = 16 },
+                new PerfilPermissao { Id = 17, PerfilId = 1, PermissaoId = 17 },
+                new PerfilPermissao { Id = 18, PerfilId = 1, PermissaoId = 18 },
+                new PerfilPermissao { Id = 19, PerfilId = 1, PermissaoId = 19 },
+                new PerfilPermissao { Id = 20, PerfilId = 1, PermissaoId = 20 },
+                new PerfilPermissao { Id = 21, PerfilId = 1, PermissaoId = 21 },
+                new PerfilPermissao { Id = 22, PerfilId = 1, PermissaoId = 22 },
+                new PerfilPermissao { Id = 23, PerfilId = 1, PermissaoId = 23 },
+                new PerfilPermissao { Id = 24, PerfilId = 1, PermissaoId = 24 },
+                new PerfilPermissao { Id = 25, PerfilId = 1, PermissaoId = 25 },
+                new PerfilPermissao { Id = 26, PerfilId = 1, PermissaoId = 26 },
+                new PerfilPermissao { Id = 27, PerfilId = 1, PermissaoId = 27 },
+                new PerfilPermissao { Id = 28, PerfilId = 1, PermissaoId = 28 },
+                new PerfilPermissao { Id = 29, PerfilId = 1, PermissaoId = 29 },
+                new PerfilPermissao { Id = 30, PerfilId = 1, PermissaoId = 30 },
+                new PerfilPermissao { Id = 31, PerfilId = 1, PermissaoId = 31 },
+                new PerfilPermissao { Id = 32, PerfilId = 1, PermissaoId = 32 },
+                new PerfilPermissao { Id = 33, PerfilId = 1, PermissaoId = 33 },
+                new PerfilPermissao { Id = 34, PerfilId = 1, PermissaoId = 34 },
                 new PerfilPermissao { Id = 35, PerfilId = 1, PermissaoId = 35 },
                 new PerfilPermissao { Id = 36, PerfilId = 1, PermissaoId = 36 },
                 new PerfilPermissao { Id = 37, PerfilId = 1, PermissaoId = 37 },
@@ -197,7 +254,23 @@ namespace ConectMaster.Bancodedados
                 new PerfilPermissao { Id = 42, PerfilId = 1, PermissaoId = 42 },
                 new PerfilPermissao { Id = 43, PerfilId = 1, PermissaoId = 43 },
                 new PerfilPermissao { Id = 44, PerfilId = 1, PermissaoId = 44 },
-                new PerfilPermissao { Id = 45, PerfilId = 1, PermissaoId = 45 }
+                new PerfilPermissao { Id = 45, PerfilId = 1, PermissaoId = 45 },
+                new PerfilPermissao { Id = 46, PerfilId = 1, PermissaoId = 46 },
+                new PerfilPermissao { Id = 47, PerfilId = 1, PermissaoId = 47 },
+                new PerfilPermissao { Id = 48, PerfilId = 1, PermissaoId = 48 },
+                new PerfilPermissao { Id = 49, PerfilId = 1, PermissaoId = 49 },
+                new PerfilPermissao { Id = 50, PerfilId = 1, PermissaoId = 50 },
+                new PerfilPermissao { Id = 51, PerfilId = 1, PermissaoId = 51 },
+                new PerfilPermissao { Id = 52, PerfilId = 1, PermissaoId = 52 },
+                new PerfilPermissao { Id = 53, PerfilId = 1, PermissaoId = 53 },
+                new PerfilPermissao { Id = 54, PerfilId = 1, PermissaoId = 54 },
+                new PerfilPermissao { Id = 55, PerfilId = 1, PermissaoId = 55 },
+                new PerfilPermissao { Id = 56, PerfilId = 1, PermissaoId = 56 },
+                new PerfilPermissao { Id = 57, PerfilId = 1, PermissaoId = 57 },
+                new PerfilPermissao { Id = 58, PerfilId = 1, PermissaoId = 58 },
+                new PerfilPermissao { Id = 59, PerfilId = 1, PermissaoId = 59 },
+                new PerfilPermissao { Id = 60, PerfilId = 1, PermissaoId = 60 },
+                new PerfilPermissao { Id = 61, PerfilId = 1, PermissaoId = 61 }
             );
 
 

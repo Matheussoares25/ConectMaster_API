@@ -25,7 +25,7 @@ namespace ConectMaster.Controllers
         [HttpPost("{id:int}/upload")]
         [Consumes("multipart/form-data")]
         [RequestSizeLimit(10_500_000)]
-        public async Task<IActionResult> Upload(int id, [FromForm] IFormFile? arquivo)
+        public async Task<IActionResult> Upload(int id, [FromForm] UploadArquivoDto dto)
         {
             var chamado = await _context.ChamadosCompras.FindAsync(id);
             if (chamado == null) return NotFound();
@@ -35,14 +35,14 @@ namespace ConectMaster.Controllers
             if (!podeAnexar)
                 return Forbid();
 
-            if (arquivo == null || arquivo.Length == 0)
+            if (dto.Arquivo == null || dto.Arquivo.Length == 0)
                 return BadRequest(new { error = "Envie um arquivo XLS ou XLSX não vazio no campo 'arquivo'." });
 
             const long tamanhoMaximo = 10 * 1024 * 1024;
-            if (arquivo.Length > tamanhoMaximo)
+            if (dto.Arquivo.Length > tamanhoMaximo)
                 return BadRequest(new { error = "O arquivo não pode exceder 10 MB." });
 
-            var nomeOriginal = Path.GetFileName(arquivo.FileName);
+            var nomeOriginal = Path.GetFileName(dto.Arquivo.FileName);
             var extensao = Path.GetExtension(nomeOriginal);
             if (!string.Equals(extensao, ".xls", StringComparison.OrdinalIgnoreCase) &&
                 !string.Equals(extensao, ".xlsx", StringComparison.OrdinalIgnoreCase))
@@ -52,7 +52,7 @@ namespace ConectMaster.Controllers
                 return BadRequest(new { error = "O nome do arquivo não pode exceder 255 caracteres." });
 
             await using var memoryStream = new MemoryStream();
-            await arquivo.CopyToAsync(memoryStream);
+            await dto.Arquivo.CopyToAsync(memoryStream);
 
             var anexo = new AnexoChamadoCompras
             {
@@ -150,36 +150,80 @@ namespace ConectMaster.Controllers
                     .ThenInclude(usuario => usuario!.Departamento)
                 .ToListAsync();
 
-            var chamadosIds = chamados.Select(chamado => chamado.Id).ToList();
-            var anexos = await _context.AnexosChamadosCompras
-                .Where(anexo => chamadosIds.Contains(anexo.ChamadoComprasId))
-                .Select(anexo => new
-                {
-                    anexo.Id,
-                    anexo.ChamadoComprasId,
-                    anexo.NomeOriginal,
-                    anexo.DataUpload
-                })
-                .ToListAsync();
-
-            var anexosPorChamado = anexos.GroupBy(anexo => anexo.ChamadoComprasId)
-                .ToDictionary(grupo => grupo.Key, grupo => grupo.ToList());
             var respostas = chamados.Select(MapearResposta).ToList();
-            foreach (var resposta in respostas)
-            {
-                if (!anexosPorChamado.TryGetValue(resposta.Id, out var arquivos))
-                    continue;
-
-                resposta.Arquivos = arquivos.Select(arquivo => new AnexoChamadoComprasResponse
-                {
-                    Id = arquivo.Id,
-                    NomeOriginal = arquivo.NomeOriginal,
-                    DataUpload = arquivo.DataUpload,
-                    RotaDownload = $"/api/ChamadosCompras/{resposta.Id}/arquivos/{arquivo.Id}"
-                }).ToList();
-            }
+            await AdicionarAnexosAsync(respostas);
 
             return Ok(respostas);
+        }
+
+        [HttpGet("aprovados")]
+        public async Task<ActionResult<IEnumerable<ChamadoComprasResponse>>> Aprovados()
+        {
+            if (!User.TemPermissao("Visualizar chamados Compras"))
+                return Forbid();
+
+            var chamados = await _context.ChamadosCompras
+                .Where(chamado => !chamado.standby && chamado.Aprovado)
+                .Include(chamado => chamado.Usuario)
+                    .ThenInclude(usuario => usuario!.Departamento)
+                .ToListAsync();
+
+            var respostas = chamados.Select(MapearResposta).ToList();
+            await AdicionarAnexosAsync(respostas);
+
+            return Ok(respostas);
+        }
+
+        [HttpPost("{id:int}/manifestacao")]
+        public async Task<IActionResult> Manifestar(int id, ChamadoComprasManifestacaoDto dto)
+        {
+            if (!User.TemPermissao("Aprovar chamados e cotacao Compras"))
+                return Forbid();
+
+            var chamado = await _context.ChamadosCompras.FindAsync(id);
+            if (chamado == null)
+                return NotFound();
+
+            if (!chamado.standby)
+                return Conflict(new { error = "A manifestação só pode ser registrada em chamados em standby." });
+
+            var manifestacaoAnterior = chamado.Manifestacao;
+            chamado.Manifestacao = dto.Manifestacao.Trim();
+            chamado.DataAlteracao = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+            await RegistrarLogAsync("Manifestar chamado", chamado.Id, new
+            {
+                Antes = new { Manifestacao = manifestacaoAnterior },
+                Depois = new { Manifestacao = chamado.Manifestacao }
+            });
+
+            return NoContent();
+        }
+
+        [HttpPost("{id:int}/contestacao")]
+        public async Task<IActionResult> Contestar(int id, ChamadoComprasContestacaoDto dto)
+        {
+            if (!User.TemPermissao("Aprovar chamados e cotacao Compras"))
+                return Forbid();
+
+            var chamado = await _context.ChamadosCompras.FindAsync(id);
+            if (chamado == null)
+                return NotFound();
+
+            if (!chamado.standby)
+                return Conflict(new { error = "A contestação só pode ser registrada em chamados em standby." });
+
+            var contestacaoAnterior = chamado.Contestacao;
+            chamado.Contestacao = dto.Contestacao.Trim();
+            chamado.DataAlteracao = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+            await RegistrarLogAsync("Contestar chamado", chamado.Id, new
+            {
+                Antes = new { Contestacao = contestacaoAnterior },
+                Depois = new { Contestacao = chamado.Contestacao }
+            });
+
+            return NoContent();
         }
 
         [HttpPost]
@@ -337,6 +381,40 @@ namespace ConectMaster.Controllers
             await _context.SaveChangesAsync();
         }
 
+        private async Task AdicionarAnexosAsync(List<ChamadoComprasResponse> respostas)
+        {
+            if (respostas.Count == 0)
+                return;
+
+            var chamadosIds = respostas.Select(resposta => resposta.Id).ToList();
+            var anexos = await _context.AnexosChamadosCompras
+                .Where(anexo => chamadosIds.Contains(anexo.ChamadoComprasId))
+                .Select(anexo => new
+                {
+                    anexo.Id,
+                    anexo.ChamadoComprasId,
+                    anexo.NomeOriginal,
+                    anexo.DataUpload
+                })
+                .ToListAsync();
+
+            var anexosPorChamado = anexos.GroupBy(anexo => anexo.ChamadoComprasId)
+                .ToDictionary(grupo => grupo.Key, grupo => grupo.ToList());
+            foreach (var resposta in respostas)
+            {
+                if (!anexosPorChamado.TryGetValue(resposta.Id, out var arquivos))
+                    continue;
+
+                resposta.Arquivos = arquivos.Select(arquivo => new AnexoChamadoComprasResponse
+                {
+                    Id = arquivo.Id,
+                    NomeOriginal = arquivo.NomeOriginal,
+                    DataUpload = arquivo.DataUpload,
+                    RotaDownload = $"/api/ChamadosCompras/{resposta.Id}/arquivos/{arquivo.Id}"
+                }).ToList();
+            }
+        }
+
         private static ChamadoComprasResponse MapearResposta(Chamados_Compras chamado)
         {
             return new ChamadoComprasResponse
@@ -351,6 +429,8 @@ namespace ConectMaster.Controllers
                 Status = chamado.Status,
                 Aprovado = chamado.Aprovado,
                 standby = chamado.standby,
+                Manifestacao = chamado.Manifestacao,
+                Contestacao = chamado.Contestacao,
                 DataAprovacao = chamado.DataAprovacao,
                 DataAbertura = chamado.DataAbertura,
                 DataAlteracao = chamado.DataAlteracao,

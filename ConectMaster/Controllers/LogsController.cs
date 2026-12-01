@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using ConectMaster.Bancodedados;
+using ConectMaster.Helpers;
 using ConectMaster.Models;
 
 namespace ConectMaster.Controllers
@@ -23,6 +24,9 @@ namespace ConectMaster.Controllers
         [HttpGet]
         public async Task<IActionResult> Get([FromQuery] string? entidade, [FromQuery] int? usuarioId)
         {
+            if (!User.TemPermissao("Visualizar logs"))
+                return Forbid();
+
             try
             {
                 var query = _context.LogsAuditoria.AsQueryable();

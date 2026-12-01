@@ -1,5 +1,6 @@
 using ConectMaster.Bancodedados;
 using ConectMaster.DTOS;
+using ConectMaster.Helpers;
 using ConectMaster.Models.Adversos.Acesso;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -19,6 +20,9 @@ namespace ConectMaster.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Acesso>>> Get()
         {
+            if (!User.TemPermissao("Visualizar acessos"))
+                return Forbid();
+
             var acessos = await _context.Acessos
                 .AsNoTracking()
                 .Include(a => a.Veiculos)

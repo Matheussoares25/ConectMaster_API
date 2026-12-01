@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261119171940_acessos")]
-    partial class acessos
+    [Migration("20261201192037_AddComercialModule")]
+    partial class AddComercialModule
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -109,6 +109,118 @@ namespace ConectMaster.Migrations
                     b.ToTable("Veiculos");
                 });
 
+            modelBuilder.Entity("ConectMaster.Models.Comercial.FormularioRepresentantes", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AcompanhaFrascos")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("AosCuidadosDe")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("AtualizadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CodigoClienteCeros")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CriadoPorId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FormaEnvio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Observacoes")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RazaoSocial")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Vendedor")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CriadoPorId");
+
+                    b.ToTable("FormulariosRepresentantes");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.Comercial.Frasco", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FormularioRepresentantesId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Produto")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Registro")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FormularioRepresentantesId");
+
+                    b.ToTable("Frascos");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.Comercial.Valvula", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FormularioRepresentantesId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Produto")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Registro")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FormularioRepresentantesId");
+
+                    b.ToTable("Valvulas");
+                });
+
             modelBuilder.Entity("ConectMaster.Models.Compras.AnexoChamadoCompras", b =>
                 {
                     b.Property<int>("Id")
@@ -155,6 +267,10 @@ namespace ConectMaster.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("Contestacao")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
                     b.Property<DateTime>("DataAbertura")
                         .HasColumnType("timestamp with time zone");
 
@@ -176,6 +292,10 @@ namespace ConectMaster.Migrations
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
+
+                    b.Property<string>("Manifestacao")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
 
                     b.Property<int>("Prioridade")
                         .HasColumnType("integer");
@@ -418,165 +538,183 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 5,
                             PerfilId = 1,
                             PermissaoId = 5
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 6,
                             PerfilId = 1,
                             PermissaoId = 6
                         },
                         new
                         {
-                            Id = 10,
+                            Id = 7,
                             PerfilId = 1,
                             PermissaoId = 7
                         },
                         new
                         {
-                            Id = 11,
+                            Id = 8,
                             PerfilId = 1,
                             PermissaoId = 8
                         },
                         new
                         {
-                            Id = 12,
+                            Id = 9,
                             PerfilId = 1,
                             PermissaoId = 9
                         },
                         new
                         {
-                            Id = 13,
+                            Id = 10,
                             PerfilId = 1,
                             PermissaoId = 10
                         },
                         new
                         {
-                            Id = 14,
+                            Id = 11,
                             PerfilId = 1,
                             PermissaoId = 11
                         },
                         new
                         {
-                            Id = 15,
+                            Id = 12,
                             PerfilId = 1,
                             PermissaoId = 12
                         },
                         new
                         {
-                            Id = 16,
+                            Id = 13,
                             PerfilId = 1,
                             PermissaoId = 13
                         },
                         new
                         {
-                            Id = 17,
+                            Id = 14,
                             PerfilId = 1,
                             PermissaoId = 14
                         },
                         new
                         {
-                            Id = 18,
+                            Id = 15,
                             PerfilId = 1,
                             PermissaoId = 15
                         },
                         new
                         {
-                            Id = 19,
+                            Id = 16,
                             PerfilId = 1,
                             PermissaoId = 16
                         },
                         new
                         {
-                            Id = 20,
+                            Id = 17,
                             PerfilId = 1,
                             PermissaoId = 17
                         },
                         new
                         {
-                            Id = 21,
+                            Id = 18,
                             PerfilId = 1,
                             PermissaoId = 18
                         },
                         new
                         {
-                            Id = 22,
+                            Id = 19,
                             PerfilId = 1,
                             PermissaoId = 19
                         },
                         new
                         {
-                            Id = 23,
+                            Id = 20,
                             PerfilId = 1,
                             PermissaoId = 20
                         },
                         new
                         {
-                            Id = 24,
+                            Id = 21,
                             PerfilId = 1,
                             PermissaoId = 21
                         },
                         new
                         {
-                            Id = 25,
+                            Id = 22,
                             PerfilId = 1,
                             PermissaoId = 22
                         },
                         new
                         {
-                            Id = 26,
+                            Id = 23,
                             PerfilId = 1,
                             PermissaoId = 23
                         },
                         new
                         {
-                            Id = 27,
+                            Id = 24,
                             PerfilId = 1,
                             PermissaoId = 24
                         },
                         new
                         {
-                            Id = 28,
+                            Id = 25,
                             PerfilId = 1,
                             PermissaoId = 25
                         },
                         new
                         {
-                            Id = 29,
+                            Id = 26,
                             PerfilId = 1,
                             PermissaoId = 26
                         },
                         new
                         {
-                            Id = 30,
+                            Id = 27,
                             PerfilId = 1,
                             PermissaoId = 27
                         },
                         new
                         {
-                            Id = 31,
+                            Id = 28,
                             PerfilId = 1,
                             PermissaoId = 28
                         },
                         new
                         {
-                            Id = 32,
+                            Id = 29,
                             PerfilId = 1,
                             PermissaoId = 29
                         },
                         new
                         {
-                            Id = 33,
+                            Id = 30,
                             PerfilId = 1,
                             PermissaoId = 30
                         },
                         new
                         {
-                            Id = 34,
+                            Id = 31,
                             PerfilId = 1,
                             PermissaoId = 31
+                        },
+                        new
+                        {
+                            Id = 32,
+                            PerfilId = 1,
+                            PermissaoId = 32
+                        },
+                        new
+                        {
+                            Id = 33,
+                            PerfilId = 1,
+                            PermissaoId = 33
+                        },
+                        new
+                        {
+                            Id = 34,
+                            PerfilId = 1,
+                            PermissaoId = 34
                         },
                         new
                         {
@@ -595,6 +733,78 @@ namespace ConectMaster.Migrations
                             Id = 37,
                             PerfilId = 1,
                             PermissaoId = 37
+                        },
+                        new
+                        {
+                            Id = 38,
+                            PerfilId = 1,
+                            PermissaoId = 38
+                        },
+                        new
+                        {
+                            Id = 39,
+                            PerfilId = 1,
+                            PermissaoId = 39
+                        },
+                        new
+                        {
+                            Id = 40,
+                            PerfilId = 1,
+                            PermissaoId = 40
+                        },
+                        new
+                        {
+                            Id = 41,
+                            PerfilId = 1,
+                            PermissaoId = 41
+                        },
+                        new
+                        {
+                            Id = 42,
+                            PerfilId = 1,
+                            PermissaoId = 42
+                        },
+                        new
+                        {
+                            Id = 43,
+                            PerfilId = 1,
+                            PermissaoId = 43
+                        },
+                        new
+                        {
+                            Id = 44,
+                            PerfilId = 1,
+                            PermissaoId = 44
+                        },
+                        new
+                        {
+                            Id = 45,
+                            PerfilId = 1,
+                            PermissaoId = 45
+                        },
+                        new
+                        {
+                            Id = 46,
+                            PerfilId = 1,
+                            PermissaoId = 46
+                        },
+                        new
+                        {
+                            Id = 47,
+                            PerfilId = 1,
+                            PermissaoId = 47
+                        },
+                        new
+                        {
+                            Id = 48,
+                            PerfilId = 1,
+                            PermissaoId = 48
+                        },
+                        new
+                        {
+                            Id = 49,
+                            PerfilId = 1,
+                            PermissaoId = 49
                         });
                 });
 
@@ -618,6 +828,36 @@ namespace ConectMaster.Migrations
                     b.HasData(
                         new
                         {
+                            Id = 46,
+                            Name = "Visualizar acessos"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Name = "Abrir chamado Compras"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Name = "Editar chamados Compras"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Name = "Visualizar chamados Compras"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Name = "Apagar chamados Compras"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Name = "Aprovar chamados e cotacao Compras"
+                        },
+                        new
+                        {
                             Id = 1,
                             Name = "Visualizar chamados"
                         },
@@ -635,6 +875,101 @@ namespace ConectMaster.Migrations
                         {
                             Id = 4,
                             Name = "Apagar chamados"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Name = "Visualizar formulários representantes"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Name = "Criar formulários representantes"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Name = "Editar formulários representantes"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Name = "Apagar formulários representantes"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Name = "Visualizar departamentos"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Name = "Criar departamentos"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Name = "Editar departamentos"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Name = "Apagar departamentos"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Name = "Visualizar DpMoveis"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Name = "Criar DpMoveis"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Name = "Editar DpMoveis"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Name = "Apagar DpMoveis"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Name = "Visualizar emails"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Name = "Criar emails"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Name = "Editar emails"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Name = "Apagar emails"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Name = "Visualizar estoques"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Name = "Visualizar itens estoque"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Name = "Visualizar logs"
                         },
                         new
                         {
@@ -678,23 +1013,8 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
-                            Id = 13,
-                            Name = "Visualizar usuarios"
-                        },
-                        new
-                        {
-                            Id = 14,
-                            Name = "Criar Usuario"
-                        },
-                        new
-                        {
-                            Id = 15,
-                            Name = "Editar usuarios"
-                        },
-                        new
-                        {
-                            Id = 16,
-                            Name = "Apagar usuarios"
+                            Id = 49,
+                            Name = "Criar formularios"
                         },
                         new
                         {
@@ -718,11 +1038,6 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
-                            Id = 21,
-                            Name = "Visualizar views"
-                        },
-                        new
-                        {
                             Id = 22,
                             Name = "Criar servico"
                         },
@@ -738,53 +1053,23 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
-                            Id = 25,
-                            Name = "Visualizar estoques"
+                            Id = 13,
+                            Name = "Visualizar usuarios"
                         },
                         new
                         {
-                            Id = 26,
-                            Name = "Visualizar departamentos"
+                            Id = 14,
+                            Name = "Criar Usuario"
                         },
                         new
                         {
-                            Id = 27,
-                            Name = "Criar departamentos"
+                            Id = 15,
+                            Name = "Editar usuarios"
                         },
                         new
                         {
-                            Id = 28,
-                            Name = "Editar departamentos"
-                        },
-                        new
-                        {
-                            Id = 29,
-                            Name = "Apagar departamentos"
-                        },
-                        new
-                        {
-                            Id = 30,
-                            Name = "Abrir chamado Compras"
-                        },
-                        new
-                        {
-                            Id = 31,
-                            Name = "Visualizar chamados Compras"
-                        },
-                        new
-                        {
-                            Id = 32,
-                            Name = "Editar chamados Compras"
-                        },
-                        new
-                        {
-                            Id = 33,
-                            Name = "Apagar chamados Compras"
-                        },
-                        new
-                        {
-                            Id = 34,
-                            Name = "Aprovar chamados e cotacao Compras"
+                            Id = 16,
+                            Name = "Apagar usuarios"
                         },
                         new
                         {
@@ -800,6 +1085,11 @@ namespace ConectMaster.Migrations
                         {
                             Id = 37,
                             Name = "Apagar veiculo"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Name = "Visualizar views"
                         });
                 });
 
@@ -1134,6 +1424,30 @@ namespace ConectMaster.Migrations
                             Id = 29,
                             UsuarioId = 1,
                             ViewId = 29
+                        },
+                        new
+                        {
+                            Id = 30,
+                            UsuarioId = 1,
+                            ViewId = 30
+                        },
+                        new
+                        {
+                            Id = 31,
+                            UsuarioId = 1,
+                            ViewId = 31
+                        },
+                        new
+                        {
+                            Id = 32,
+                            UsuarioId = 1,
+                            ViewId = 32
+                        },
+                        new
+                        {
+                            Id = 33,
+                            UsuarioId = 1,
+                            ViewId = 33
                         });
                 });
 
@@ -1167,6 +1481,26 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
+                            Id = 9,
+                            Name = "visual.logs"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "visual.abrirchamadocompras"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Name = "visual.historicochamadocompras"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Name = "visual.historicostandby"
+                        },
+                        new
+                        {
                             Id = 3,
                             Name = "visual.ordemservico"
                         },
@@ -1197,11 +1531,6 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
-                            Id = 9,
-                            Name = "visual.logs"
-                        },
-                        new
-                        {
                             Id = 10,
                             Name = "visual.configuracoes"
                         },
@@ -1209,11 +1538,6 @@ namespace ConectMaster.Migrations
                         {
                             Id = 11,
                             Name = "visual.servicosgeral"
-                        },
-                        new
-                        {
-                            Id = 12,
-                            Name = "visual.portaria"
                         },
                         new
                         {
@@ -1227,83 +1551,103 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
-                            Id = 15,
-                            Name = "visual.abrirchamadocompras"
+                            Id = 12,
+                            Name = "visual.portaria"
                         },
                         new
                         {
-                            Id = 16,
-                            Name = "visual.historicochamadocompras"
+                            Id = 31,
+                            Name = "visual.portaria"
                         },
                         new
                         {
-                            Id = 17,
-                            Name = "visual.adm"
+                            Id = 33,
+                            Name = "visual.cadastroemail"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Name = "visual.listaemails"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Name = "visual.cadastrodpmovel"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Name = "visual.listadpmovel"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Name = "visual.dpmoveis"
                         },
                         new
                         {
                             Id = 18,
-                            Name = "visual.compras"
+                            Name = "visual.adm"
                         },
                         new
                         {
                             Id = 19,
-                            Name = "visual.ti"
+                            Name = "visual.compras"
                         },
                         new
                         {
                             Id = 20,
-                            Name = "visual.sgdt"
+                            Name = "visual.ti"
                         },
                         new
                         {
                             Id = 21,
-                            Name = "visual.representantes"
+                            Name = "visual.sgdt"
                         },
                         new
                         {
                             Id = 22,
-                            Name = "visual.comercial"
+                            Name = "visual.representantes"
                         },
                         new
                         {
                             Id = 23,
-                            Name = "visual.im"
+                            Name = "visual.comercial"
                         },
                         new
                         {
                             Id = 24,
-                            Name = "visual.limpeza"
+                            Name = "visual.im"
                         },
                         new
                         {
                             Id = 25,
-                            Name = "visual.qualidade"
+                            Name = "visual.limpeza"
                         },
                         new
                         {
                             Id = 26,
-                            Name = "visual.pcp"
+                            Name = "visual.qualidade"
                         },
                         new
                         {
                             Id = 27,
-                            Name = "visual.fatum"
+                            Name = "visual.pcp"
                         },
                         new
                         {
                             Id = 28,
-                            Name = "visual.expedicao"
+                            Name = "visual.fatum"
                         },
                         new
                         {
                             Id = 29,
-                            Name = "visual.estoque"
+                            Name = "visual.expedicao"
                         },
                         new
                         {
                             Id = 30,
-                            Name = "visual.portaria"
+                            Name = "visual.estoque"
                         });
                 });
 
@@ -1365,6 +1709,79 @@ namespace ConectMaster.Migrations
                     b.HasIndex("idUsuario");
 
                     b.ToTable("Chamados");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.TI.DpMoveis", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aparelho")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("Contato")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<byte[]>("ConteudoTermoPdf")
+                        .HasColumnType("bytea");
+
+                    b.Property<DateTime>("DataDoTermo")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Departamento")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("DepartamentoId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("NomeArquivoTermo")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Responsavel")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DepartamentoId");
+
+                    b.ToTable("DpMoveis");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.TI.Emails", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Departamentoid")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Responsavel")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Departamentoid");
+
+                    b.ToTable("Emails");
                 });
 
             modelBuilder.Entity("Usuarios", b =>
@@ -1430,6 +1847,37 @@ namespace ConectMaster.Migrations
                         .HasForeignKey("Veiculo");
 
                     b.Navigation("Veiculos");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.Comercial.FormularioRepresentantes", b =>
+                {
+                    b.HasOne("Usuarios", "CriadoPor")
+                        .WithMany()
+                        .HasForeignKey("CriadoPorId");
+
+                    b.Navigation("CriadoPor");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.Comercial.Frasco", b =>
+                {
+                    b.HasOne("ConectMaster.Models.Comercial.FormularioRepresentantes", "FormularioRepresentantes")
+                        .WithMany("Frascos")
+                        .HasForeignKey("FormularioRepresentantesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FormularioRepresentantes");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.Comercial.Valvula", b =>
+                {
+                    b.HasOne("ConectMaster.Models.Comercial.FormularioRepresentantes", "FormularioRepresentantes")
+                        .WithMany("Valvulas")
+                        .HasForeignKey("FormularioRepresentantesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FormularioRepresentantes");
                 });
 
             modelBuilder.Entity("ConectMaster.Models.Compras.AnexoChamadoCompras", b =>
@@ -1525,6 +1973,26 @@ namespace ConectMaster.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("ConectMaster.Models.TI.DpMoveis", b =>
+                {
+                    b.HasOne("ConectMaster.Models.Financeiro.Departamento", "DepartamentoCadastro")
+                        .WithMany()
+                        .HasForeignKey("DepartamentoId");
+
+                    b.Navigation("DepartamentoCadastro");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.TI.Emails", b =>
+                {
+                    b.HasOne("ConectMaster.Models.Financeiro.Departamento", "Departamento")
+                        .WithMany()
+                        .HasForeignKey("Departamentoid")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Departamento");
+                });
+
             modelBuilder.Entity("Usuarios", b =>
                 {
                     b.HasOne("ConectMaster.Models.Financeiro.Departamento", "Departamento")
@@ -1538,6 +2006,13 @@ namespace ConectMaster.Migrations
                     b.Navigation("Departamento");
 
                     b.Navigation("Perfil");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.Comercial.FormularioRepresentantes", b =>
+                {
+                    b.Navigation("Frascos");
+
+                    b.Navigation("Valvulas");
                 });
 #pragma warning restore 612, 618
         }

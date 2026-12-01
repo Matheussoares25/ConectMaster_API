@@ -1,5 +1,6 @@
 using ConectMaster.Bancodedados;
 using ConectMaster.DTOS;
+using ConectMaster.Helpers;
 using ConectMaster.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -19,6 +20,9 @@ namespace ConectMaster.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<EstoqueItem>>> Get(int estoqueId)
         {
+            if (!User.TemPermissao("Visualizar itens estoque"))
+                return Forbid();
+
             var itens = await _context.EstoqueItens
                 .AsNoTracking()
                 .Where(i => i.EstoqueId == estoqueId)

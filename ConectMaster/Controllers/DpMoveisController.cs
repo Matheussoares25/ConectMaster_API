@@ -1,4 +1,5 @@
 using ConectMaster.Bancodedados;
+using ConectMaster.DTOS;
 using ConectMaster.Helpers;
 using ConectMaster.Models.TI;
 using Microsoft.AspNetCore.Authorization;
@@ -27,14 +28,16 @@ namespace ConectMaster.Controllers
 
             var registros = await _context.DpMoveis
                 .AsNoTracking()
-                .OrderBy(item => item.Departamento)
+                .OrderBy(item => item.DepartamentoCadastro != null ? item.DepartamentoCadastro.Nome : item.Departamento)
                 .ThenBy(item => item.Responsavel)
                 .Select(item => new
                 {
                     item.Id,
-                    item.Departamento,
+                    item.DepartamentoId,
+                    DepartamentoNome = item.DepartamentoCadastro != null ? item.DepartamentoCadastro.Nome : item.Departamento,
                     item.Aparelho,
                     item.Responsavel,
+                    item.Contato,
                     item.DataDoTermo,
                     item.NomeArquivoTermo,
                     PossuiTermoPdf = item.ConteudoTermoPdf != null && item.ConteudoTermoPdf.Length > 0
@@ -56,10 +59,11 @@ namespace ConectMaster.Controllers
                 .Select(item => new
                 {
                     item.Id,
-                    item.Departamento,
+                    item.DepartamentoId,
+                    DepartamentoNome = item.DepartamentoCadastro != null ? item.DepartamentoCadastro.Nome : item.Departamento,
                     item.Aparelho,
                     item.Responsavel,
-                    item.DataDoTermo,
+                    item.Contato,
                     item.NomeArquivoTermo,
                     PossuiTermoPdf = item.ConteudoTermoPdf != null && item.ConteudoTermoPdf.Length > 0
                 })
@@ -93,39 +97,39 @@ namespace ConectMaster.Controllers
         [Consumes("multipart/form-data")]
         [RequestSizeLimit(MaxFileSize + 64 * 1024)]
         [RequestFormLimits(MultipartBodyLengthLimit = MaxFileSize + 64 * 1024)]
-        public async Task<IActionResult> Post(
-            [FromForm] string departamento,
-            [FromForm] string aparelho,
-            [FromForm] string responsavel,
-            [FromForm] DateTime dataDoTermo,
-            [FromForm] IFormFile? termoPdf)
+        public async Task<IActionResult> Post([FromForm] DpMoveisCreateDto dto)
         {
             if (!User.TemPermissao("Criar DpMoveis"))
                 return Forbid();
 
-            if (string.IsNullOrWhiteSpace(departamento) ||
-                string.IsNullOrWhiteSpace(aparelho) ||
-                string.IsNullOrWhiteSpace(responsavel))
+            if (dto.DepartamentoId <= 0 ||
+                string.IsNullOrWhiteSpace(dto.Aparelho) ||
+                string.IsNullOrWhiteSpace(dto.Responsavel))
                 return BadRequest(new { error = "Departamento, aparelho e responsável são obrigatórios." });
 
-            if (departamento.Trim().Length > 100 || aparelho.Trim().Length > 150 || responsavel.Trim().Length > 100)
+            var departamentoRegistro = await _context.Departamentos
+                .FirstOrDefaultAsync(item => item.Id == dto.DepartamentoId);
+            if (departamentoRegistro == null)
+                return BadRequest(new { error = "O departamento informado não existe." });
+
+            if (dto.Aparelho.Trim().Length > 150 || dto.Responsavel.Trim().Length > 100 || dto.Contato?.Trim().Length > 150)
                 return BadRequest(new { error = "Um ou mais campos excedem o tamanho permitido." });
 
-            if (termoPdf == null || termoPdf.Length == 0)
+            if (dto.TermoPdf == null || dto.TermoPdf.Length == 0)
                 return BadRequest(new { error = "Anexe o termo em formato PDF." });
 
-            if (termoPdf.Length > MaxFileSize)
+            if (dto.TermoPdf.Length > MaxFileSize)
                 return BadRequest(new { error = "O PDF deve ter no máximo 10 MB." });
 
-            if (!string.Equals(Path.GetExtension(termoPdf.FileName), ".pdf", StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(Path.GetExtension(dto.TermoPdf.FileName), ".pdf", StringComparison.OrdinalIgnoreCase))
                 return BadRequest(new { error = "O arquivo anexado deve ter extensão PDF." });
 
-            var nomeArquivo = Path.GetFileName(termoPdf.FileName.Replace('\\', '/'));
+            var nomeArquivo = Path.GetFileName(dto.TermoPdf.FileName.Replace('\\', '/'));
             if (nomeArquivo.Length > 255)
                 return BadRequest(new { error = "O nome do arquivo deve ter no máximo 255 caracteres." });
 
-            await using var memoryStream = new MemoryStream((int)termoPdf.Length);
-            await termoPdf.CopyToAsync(memoryStream);
+            await using var memoryStream = new MemoryStream((int)dto.TermoPdf.Length);
+            await dto.TermoPdf.CopyToAsync(memoryStream);
             var conteudo = memoryStream.ToArray();
 
             if (conteudo.Length < 5 || Encoding.ASCII.GetString(conteudo, 0, 5) != "%PDF-")
@@ -133,10 +137,12 @@ namespace ConectMaster.Controllers
 
             var registro = new DpMoveis
             {
-                Departamento = departamento.Trim(),
-                Aparelho = aparelho.Trim(),
-                Responsavel = responsavel.Trim(),
-                DataDoTermo = dataDoTermo,
+                Departamento = departamentoRegistro.Nome,
+                DepartamentoId = departamentoRegistro.Id,
+                Aparelho = dto.Aparelho.Trim(),
+                Responsavel = dto.Responsavel.Trim(),
+                Contato = string.IsNullOrWhiteSpace(dto.Contato) ? null : dto.Contato.Trim(),
+                DataDoTermo = dto.DataDoTermo,
                 NomeArquivoTermo = nomeArquivo,
                 ConteudoTermoPdf = conteudo
             };
@@ -147,9 +153,11 @@ namespace ConectMaster.Controllers
             return CreatedAtAction(nameof(GetById), new { id = registro.Id }, new
             {
                 registro.Id,
-                registro.Departamento,
+                registro.DepartamentoId,
+                DepartamentoNome = departamentoRegistro.Nome,
                 registro.Aparelho,
                 registro.Responsavel,
+                registro.Contato,
                 registro.DataDoTermo,
                 registro.NomeArquivoTermo,
                 PossuiTermoPdf = true
@@ -166,9 +174,20 @@ namespace ConectMaster.Controllers
             if (registro == null)
                 return NotFound();
 
-            registro.Departamento = request.Departamento.Trim();
+            if (!request.DepartamentoId.HasValue || request.DepartamentoId.Value <= 0)
+                return BadRequest(new { error = "Selecione um departamento válido." });
+
+            var departamento = await _context.Departamentos
+                .FirstOrDefaultAsync(item => item.Id == request.DepartamentoId.Value);
+            if (departamento == null)
+                return BadRequest(new { error = "O departamento informado não existe." });
+
+            registro.DepartamentoId = departamento.Id;
+            registro.DepartamentoCadastro = departamento;
+            registro.Departamento = departamento.Nome;
             registro.Aparelho = request.Aparelho.Trim();
             registro.Responsavel = request.Responsavel.Trim();
+            registro.Contato = string.IsNullOrWhiteSpace(request.Contato) ? null : request.Contato.Trim();
             registro.DataDoTermo = request.DataDoTermo;
 
             await _context.SaveChangesAsync();

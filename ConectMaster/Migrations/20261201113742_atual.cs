@@ -1,4 +1,4 @@
-﻿using System;
+﻿    using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     /// <inheritdoc />
-    public partial class acessos : Migration
+    public partial class atual : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -112,6 +112,52 @@ namespace ConectMaster.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Views", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "DpMoveis",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Departamento = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    DepartamentoId = table.Column<int>(type: "integer", nullable: true),
+                    Aparelho = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: false),
+                    Responsavel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Contato = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: true),
+                    DataDoTermo = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    NomeArquivoTermo = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    ConteudoTermoPdf = table.Column<byte[]>(type: "bytea", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DpMoveis", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_DpMoveis_Departamentos_DepartamentoId",
+                        column: x => x.DepartamentoId,
+                        principalTable: "Departamentos",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Emails",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Email = table.Column<string>(type: "text", nullable: false),
+                    Responsavel = table.Column<string>(type: "text", nullable: false),
+                    Departamentoid = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Emails", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Emails_Departamentos_Departamentoid",
+                        column: x => x.Departamentoid,
+                        principalTable: "Departamentos",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -269,6 +315,8 @@ namespace ConectMaster.Migrations
                     DataAprovacao = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     Aprovado = table.Column<bool>(type: "boolean", nullable: false),
                     standby = table.Column<bool>(type: "boolean", nullable: false),
+                    Manifestacao = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
+                    Contestacao = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
                     Prioridade = table.Column<int>(type: "integer", nullable: false),
                     Categoria = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Setor = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
@@ -441,7 +489,19 @@ namespace ConectMaster.Migrations
                     { 34, "Aprovar chamados e cotacao Compras" },
                     { 35, "Inserir veiculo" },
                     { 36, "Editar veiculo" },
-                    { 37, "Apagar veiculo" }
+                    { 37, "Apagar veiculo" },
+                    { 38, "Visualizar emails" },
+                    { 39, "Criar emails" },
+                    { 40, "Editar emails" },
+                    { 41, "Apagar emails" },
+                    { 42, "Visualizar DpMoveis" },
+                    { 43, "Criar DpMoveis" },
+                    { 44, "Editar DpMoveis" },
+                    { 45, "Apagar DpMoveis" },
+                    { 46, "Visualizar acessos" },
+                    { 47, "Visualizar itens estoque" },
+                    { 48, "Visualizar logs" },
+                    { 49, "Criar formularios" }
                 });
 
             migrationBuilder.InsertData(
@@ -465,20 +525,26 @@ namespace ConectMaster.Migrations
                     { 14, "visual.departamentos" },
                     { 15, "visual.abrirchamadocompras" },
                     { 16, "visual.historicochamadocompras" },
-                    { 17, "visual.adm" },
-                    { 18, "visual.compras" },
-                    { 19, "visual.ti" },
-                    { 20, "visual.sgdt" },
-                    { 21, "visual.representantes" },
-                    { 22, "visual.comercial" },
-                    { 23, "visual.im" },
-                    { 24, "visual.limpeza" },
-                    { 25, "visual.qualidade" },
-                    { 26, "visual.pcp" },
-                    { 27, "visual.fatum" },
-                    { 28, "visual.expedicao" },
-                    { 29, "visual.estoque" },
-                    { 30, "visual.portaria" }
+                    { 17, "visual.historicostandby" },
+                    { 18, "visual.adm" },
+                    { 19, "visual.compras" },
+                    { 20, "visual.ti" },
+                    { 21, "visual.sgdt" },
+                    { 22, "visual.representantes" },
+                    { 23, "visual.comercial" },
+                    { 24, "visual.im" },
+                    { 25, "visual.limpeza" },
+                    { 26, "visual.qualidade" },
+                    { 27, "visual.pcp" },
+                    { 28, "visual.fatum" },
+                    { 29, "visual.expedicao" },
+                    { 30, "visual.estoque" },
+                    { 31, "visual.portaria" },
+                    { 32, "visual.dpmoveis" },
+                    { 33, "visual.cadastroemail" },
+                    { 34, "visual.listaemails" },
+                    { 35, "visual.cadastrodpmovel" },
+                    { 36, "visual.listadpmovel" }
                 });
 
             migrationBuilder.InsertData(
@@ -490,36 +556,51 @@ namespace ConectMaster.Migrations
                     { 2, 1, 2 },
                     { 3, 1, 3 },
                     { 4, 1, 4 },
-                    { 8, 1, 5 },
-                    { 9, 1, 6 },
-                    { 10, 1, 7 },
-                    { 11, 1, 8 },
-                    { 12, 1, 9 },
-                    { 13, 1, 10 },
-                    { 14, 1, 11 },
-                    { 15, 1, 12 },
-                    { 16, 1, 13 },
-                    { 17, 1, 14 },
-                    { 18, 1, 15 },
-                    { 19, 1, 16 },
-                    { 20, 1, 17 },
-                    { 21, 1, 18 },
-                    { 22, 1, 19 },
-                    { 23, 1, 20 },
-                    { 24, 1, 21 },
-                    { 25, 1, 22 },
-                    { 26, 1, 23 },
-                    { 27, 1, 24 },
-                    { 28, 1, 25 },
-                    { 29, 1, 26 },
-                    { 30, 1, 27 },
-                    { 31, 1, 28 },
-                    { 32, 1, 29 },
-                    { 33, 1, 30 },
-                    { 34, 1, 31 },
+                    { 5, 1, 5 },
+                    { 6, 1, 6 },
+                    { 7, 1, 7 },
+                    { 8, 1, 8 },
+                    { 9, 1, 9 },
+                    { 10, 1, 10 },
+                    { 11, 1, 11 },
+                    { 12, 1, 12 },
+                    { 13, 1, 13 },
+                    { 14, 1, 14 },
+                    { 15, 1, 15 },
+                    { 16, 1, 16 },
+                    { 17, 1, 17 },
+                    { 18, 1, 18 },
+                    { 19, 1, 19 },
+                    { 20, 1, 20 },
+                    { 21, 1, 21 },
+                    { 22, 1, 22 },
+                    { 23, 1, 23 },
+                    { 24, 1, 24 },
+                    { 25, 1, 25 },
+                    { 26, 1, 26 },
+                    { 27, 1, 27 },
+                    { 28, 1, 28 },
+                    { 29, 1, 29 },
+                    { 30, 1, 30 },
+                    { 31, 1, 31 },
+                    { 32, 1, 32 },
+                    { 33, 1, 33 },
+                    { 34, 1, 34 },
                     { 35, 1, 35 },
                     { 36, 1, 36 },
-                    { 37, 1, 37 }
+                    { 37, 1, 37 },
+                    { 38, 1, 38 },
+                    { 39, 1, 39 },
+                    { 40, 1, 40 },
+                    { 41, 1, 41 },
+                    { 42, 1, 42 },
+                    { 43, 1, 43 },
+                    { 44, 1, 44 },
+                    { 45, 1, 45 },
+                    { 46, 1, 46 },
+                    { 47, 1, 47 },
+                    { 48, 1, 48 },
+                    { 49, 1, 49 }
                 });
 
             migrationBuilder.InsertData(
@@ -560,7 +641,11 @@ namespace ConectMaster.Migrations
                     { 26, 1, 26 },
                     { 27, 1, 27 },
                     { 28, 1, 28 },
-                    { 29, 1, 29 }
+                    { 29, 1, 29 },
+                    { 30, 1, 30 },
+                    { 31, 1, 31 },
+                    { 32, 1, 32 },
+                    { 33, 1, 33 }
                 });
 
             migrationBuilder.CreateIndex(
@@ -582,6 +667,16 @@ namespace ConectMaster.Migrations
                 name: "IX_ChamadosCompras_idUsuario",
                 table: "ChamadosCompras",
                 column: "idUsuario");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_DpMoveis_DepartamentoId",
+                table: "DpMoveis",
+                column: "DepartamentoId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Emails_Departamentoid",
+                table: "Emails",
+                column: "Departamentoid");
 
             migrationBuilder.CreateIndex(
                 name: "IX_EstoqueItens_EstoqueId",
@@ -635,6 +730,12 @@ namespace ConectMaster.Migrations
 
             migrationBuilder.DropTable(
                 name: "Chamados");
+
+            migrationBuilder.DropTable(
+                name: "DpMoveis");
+
+            migrationBuilder.DropTable(
+                name: "Emails");
 
             migrationBuilder.DropTable(
                 name: "EstoqueItens");

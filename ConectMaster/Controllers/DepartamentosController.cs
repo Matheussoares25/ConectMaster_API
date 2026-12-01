@@ -24,6 +24,9 @@ namespace ConectMaster.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<DepartamentoDto.DepartamentoResponse>>> Get()
         {
+            if (!User.TemPermissao("Visualizar departamentos"))
+                return Forbid();
+
             try
             {
                 var departamentos = await _context.Departamentos
@@ -47,6 +50,7 @@ namespace ConectMaster.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<DepartamentoDto.DepartamentoResponse>> GetById(int id)
         {
+
             try
             {
                 var departamento = await _context.Departamentos.FindAsync(id);

@@ -11,6 +11,7 @@ using ConectMaster.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var autorized =  builder.Configuration.GetSection("AllowedOrigins").Get<string[]>() ?? [];
 
 //conexao com o banco de dados
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -23,10 +24,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("ReactPolicy", policy =>
     {
         policy
-            .WithOrigins(
-                "http://localhost:5173",
-                "https://conect-master.vercel.app",
-                "https://conect-master-git-featurecompras-matheussoares25s-projects.vercel.app")
+            .WithOrigins(autorized)
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -79,11 +77,11 @@ builder.Services.AddSingleton<IPasswordHasher<Usuarios>, PasswordHasher<Usuarios
 var app = builder.Build();
 
 // Executa migrations pendentes
-//using (var scope = app.Services.CreateScope())
-//{
-//    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-//    db.Database.Migrate();
-//}
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
+}
 
 if (app.Environment.IsDevelopment())
 {
