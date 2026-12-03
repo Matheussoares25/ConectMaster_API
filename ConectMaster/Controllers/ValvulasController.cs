@@ -25,6 +25,7 @@ namespace ConectMaster.Controllers
 
             var valvulas = await _context.Valvulas
                 .AsNoTracking()
+                .Where(v => v.FormularioRepresentantesId == null)
                 .OrderByDescending(v => v.Id)
                 .ToListAsync();
 
@@ -47,7 +48,7 @@ namespace ConectMaster.Controllers
 
             var valvula = await _context.Valvulas
                 .AsNoTracking()
-                .FirstOrDefaultAsync(v => v.Id == id);
+                .FirstOrDefaultAsync(v => v.Id == id && v.FormularioRepresentantesId == null);
 
             if (valvula == null)
                 return NotFound(new { error = "Válvula não encontrada." });
@@ -76,7 +77,7 @@ namespace ConectMaster.Controllers
             {
                 Registro = dto.Registro.Trim(),
                 Produto = dto.Produto.Trim(),
-                Quantidade = dto.Quantidade
+                Quantidade = 0
             };
 
             _context.Valvulas.Add(valvula);
@@ -99,7 +100,8 @@ namespace ConectMaster.Controllers
             if (!User.TemPermissao("Editar válvulas"))
                 return Forbid();
 
-            var valvula = await _context.Valvulas.FindAsync(id);
+            var valvula = await _context.Valvulas
+                .FirstOrDefaultAsync(v => v.Id == id && v.FormularioRepresentantesId == null);
 
             if (valvula == null)
                 return NotFound(new { error = "Válvula não encontrada." });
@@ -109,7 +111,7 @@ namespace ConectMaster.Controllers
 
             valvula.Registro = dto.Registro.Trim();
             valvula.Produto = dto.Produto.Trim();
-            valvula.Quantidade = dto.Quantidade;
+            valvula.Quantidade = 0;
 
             await _context.SaveChangesAsync();
 
@@ -122,7 +124,8 @@ namespace ConectMaster.Controllers
             if (!User.TemPermissao("Apagar válvulas"))
                 return Forbid();
 
-            var valvula = await _context.Valvulas.FindAsync(id);
+            var valvula = await _context.Valvulas
+                .FirstOrDefaultAsync(v => v.Id == id && v.FormularioRepresentantesId == null);
 
             if (valvula == null)
                 return NotFound(new { error = "Válvula não encontrada." });

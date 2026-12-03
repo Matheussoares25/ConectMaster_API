@@ -77,6 +77,9 @@ namespace ConectMaster.Bancodedados
                 new Views { Id = 35, Name = "visual.cadastrodpmovel" },
                 new Views { Id = 36, Name = "visual.listadpmovel" },
                 new Views { Id = 32, Name = "visual.dpmoveis" },
+                new Views { Id = 37, Name = "visual.cadastrodevalvulasefrascos" },
+                new Views { Id = 38, Name = "visual.formulariorepresentantes" },
+                new Views { Id = 39, Name = "visual.historicopedidos" },
 
                 // ===== DEPARTAMENTOS (Acesso por Visão) =====
                 new Views { Id = 18, Name = "visual.adm"},

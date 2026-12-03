@@ -25,6 +25,7 @@ namespace ConectMaster.Controllers
 
             var frascos = await _context.Frascos
                 .AsNoTracking()
+                .Where(f => f.FormularioRepresentantesId == null)
                 .OrderByDescending(f => f.Id)
                 .ToListAsync();
 
@@ -47,7 +48,7 @@ namespace ConectMaster.Controllers
 
             var frasco = await _context.Frascos
                 .AsNoTracking()
-                .FirstOrDefaultAsync(f => f.Id == id);
+                .FirstOrDefaultAsync(f => f.Id == id && f.FormularioRepresentantesId == null);
 
             if (frasco == null)
                 return NotFound(new { error = "Frasco não encontrado." });
@@ -76,7 +77,7 @@ namespace ConectMaster.Controllers
             {
                 Registro = dto.Registro.Trim(),
                 Produto = dto.Produto.Trim(),
-                Quantidade = dto.Quantidade
+                Quantidade = 0
             };
 
             _context.Frascos.Add(frasco);
@@ -99,7 +100,8 @@ namespace ConectMaster.Controllers
             if (!User.TemPermissao("Editar frascos"))
                 return Forbid();
 
-            var frasco = await _context.Frascos.FindAsync(id);
+            var frasco = await _context.Frascos
+                .FirstOrDefaultAsync(f => f.Id == id && f.FormularioRepresentantesId == null);
 
             if (frasco == null)
                 return NotFound(new { error = "Frasco não encontrado." });
@@ -109,7 +111,7 @@ namespace ConectMaster.Controllers
 
             frasco.Registro = dto.Registro.Trim();
             frasco.Produto = dto.Produto.Trim();
-            frasco.Quantidade = dto.Quantidade;
+            frasco.Quantidade = 0;
 
             await _context.SaveChangesAsync();
 
@@ -122,7 +124,8 @@ namespace ConectMaster.Controllers
             if (!User.TemPermissao("Apagar frascos"))
                 return Forbid();
 
-            var frasco = await _context.Frascos.FindAsync(id);
+            var frasco = await _context.Frascos
+                .FirstOrDefaultAsync(f => f.Id == id && f.FormularioRepresentantesId == null);
 
             if (frasco == null)
                 return NotFound(new { error = "Frasco não encontrado." });
