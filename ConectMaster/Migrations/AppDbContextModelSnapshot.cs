@@ -407,7 +407,6 @@ namespace ConectMaster.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Descricao")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
@@ -1890,7 +1889,7 @@ namespace ConectMaster.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Departamentoid")
+                    b.Property<int?>("Departamentoid")
                         .HasColumnType("integer");
 
                     b.Property<string>("Email")
@@ -1898,7 +1897,6 @@ namespace ConectMaster.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Responsavel")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -2106,9 +2104,7 @@ namespace ConectMaster.Migrations
                 {
                     b.HasOne("ConectMaster.Models.Financeiro.Departamento", "Departamento")
                         .WithMany()
-                        .HasForeignKey("Departamentoid")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Departamentoid");
 
                     b.Navigation("Departamento");
                 });

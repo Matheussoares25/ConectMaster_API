@@ -23,9 +23,7 @@ namespace ConectMaster.Controllers
             if (!User.TemPermissao("Visualizar emails"))
                 return Forbid();
 
-            var emails = await _context.Emails
-                .AsNoTracking()
-                .Include(email => email.Departamento)
+            var emails = await EmailsWithDepartamento()
                 .OrderBy(email => email.Responsavel)
                 .ThenBy(email => email.Email)
                 .ToListAsync();
@@ -39,9 +37,7 @@ namespace ConectMaster.Controllers
             if (!User.TemPermissao("Visualizar emails"))
                 return Forbid();
 
-            var email = await _context.Emails
-                .AsNoTracking()
-                .Include(item => item.Departamento)
+            var email = await EmailsWithDepartamento()
                 .FirstOrDefaultAsync(item => item.Id == id);
 
             return email == null ? NotFound() : Ok(email);
@@ -108,6 +104,20 @@ namespace ConectMaster.Controllers
             return NoContent();
         }
 
+        private IQueryable<Emails> EmailsWithDepartamento() =>
+            from email in _context.Emails.AsNoTracking()
+            join departamento in _context.Departamentos.AsNoTracking()
+                on email.Departamentoid equals (int?)departamento.Id into departamentos
+            from departamento in departamentos.DefaultIfEmpty()
+            select new Emails
+            {
+                Id = email.Id,
+                Email = email.Email,
+                Responsavel = email.Responsavel,
+                Departamentoid = email.Departamentoid,
+                Departamento = departamento
+            };
+
         private async Task<string?> ValidateRequest(Emails request)
         {
             if (string.IsNullOrWhiteSpace(request.Email) ||
@@ -117,7 +127,8 @@ namespace ConectMaster.Controllers
             if (string.IsNullOrWhiteSpace(request.Responsavel))
                 return "O responsável é obrigatório.";
 
-            if (!await _context.Departamentos.AnyAsync(departamento => departamento.Id == request.Departamentoid))
+            if (request.Departamentoid.HasValue &&
+                !await _context.Departamentos.AnyAsync(departamento => departamento.Id == request.Departamentoid.Value))
                 return "O departamento informado não existe.";
 
             return null;

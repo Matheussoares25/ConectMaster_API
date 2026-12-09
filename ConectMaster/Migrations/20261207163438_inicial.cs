@@ -1,4 +1,4 @@
-﻿    using System;
+﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     /// <inheritdoc />
-    public partial class atual : Migration
+    public partial class inicial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -335,6 +335,34 @@ namespace ConectMaster.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "FormulariosRepresentantes",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Vendedor = table.Column<string>(type: "text", nullable: false),
+                    Data = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    RazaoSocial = table.Column<string>(type: "text", nullable: false),
+                    CodigoClienteCeros = table.Column<string>(type: "text", nullable: false),
+                    AosCuidadosDe = table.Column<string>(type: "text", nullable: false),
+                    FormaEnvio = table.Column<string>(type: "text", nullable: false),
+                    Observacoes = table.Column<string>(type: "text", nullable: false),
+                    AcompanhaFrascos = table.Column<bool>(type: "boolean", nullable: false),
+                    CriadoEm = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    AtualizadoEm = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    CriadoPorId = table.Column<int>(type: "integer", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_FormulariosRepresentantes", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_FormulariosRepresentantes_Usuarios_CriadoPorId",
+                        column: x => x.CriadoPorId,
+                        principalTable: "Usuarios",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Servicos",
                 columns: table => new
                 {
@@ -433,6 +461,48 @@ namespace ConectMaster.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Frascos",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    FormularioRepresentantesId = table.Column<int>(type: "integer", nullable: true),
+                    Registro = table.Column<string>(type: "text", nullable: false),
+                    Produto = table.Column<string>(type: "text", nullable: false),
+                    Quantidade = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Frascos", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Frascos_FormulariosRepresentantes_FormularioRepresentantesId",
+                        column: x => x.FormularioRepresentantesId,
+                        principalTable: "FormulariosRepresentantes",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Valvulas",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    FormularioRepresentantesId = table.Column<int>(type: "integer", nullable: true),
+                    Registro = table.Column<string>(type: "text", nullable: false),
+                    Produto = table.Column<string>(type: "text", nullable: false),
+                    Quantidade = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Valvulas", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Valvulas_FormulariosRepresentantes_FormularioRepresentantes~",
+                        column: x => x.FormularioRepresentantesId,
+                        principalTable: "FormulariosRepresentantes",
+                        principalColumn: "Id");
+                });
+
             migrationBuilder.InsertData(
                 table: "Estoques",
                 columns: new[] { "Id", "Ativo", "Nome" },
@@ -501,7 +571,19 @@ namespace ConectMaster.Migrations
                     { 46, "Visualizar acessos" },
                     { 47, "Visualizar itens estoque" },
                     { 48, "Visualizar logs" },
-                    { 49, "Criar formularios" }
+                    { 49, "Criar formularios" },
+                    { 50, "Visualizar formulários representantes" },
+                    { 51, "Criar formulários representantes" },
+                    { 52, "Editar formulários representantes" },
+                    { 53, "Apagar formulários representantes" },
+                    { 54, "Visualizar válvulas" },
+                    { 55, "Criar válvulas" },
+                    { 56, "Editar válvulas" },
+                    { 57, "Apagar válvulas" },
+                    { 58, "Visualizar frascos" },
+                    { 59, "Criar frascos" },
+                    { 60, "Editar frascos" },
+                    { 61, "Apagar frascos" }
                 });
 
             migrationBuilder.InsertData(
@@ -544,7 +626,10 @@ namespace ConectMaster.Migrations
                     { 33, "visual.cadastroemail" },
                     { 34, "visual.listaemails" },
                     { 35, "visual.cadastrodpmovel" },
-                    { 36, "visual.listadpmovel" }
+                    { 36, "visual.listadpmovel" },
+                    { 37, "visual.cadastrodevalvulasefrascos" },
+                    { 38, "visual.formulariorepresentantes" },
+                    { 39, "visual.historicopedidos" }
                 });
 
             migrationBuilder.InsertData(
@@ -600,7 +685,19 @@ namespace ConectMaster.Migrations
                     { 46, 1, 46 },
                     { 47, 1, 47 },
                     { 48, 1, 48 },
-                    { 49, 1, 49 }
+                    { 49, 1, 49 },
+                    { 50, 1, 50 },
+                    { 51, 1, 51 },
+                    { 52, 1, 52 },
+                    { 53, 1, 53 },
+                    { 54, 1, 54 },
+                    { 55, 1, 55 },
+                    { 56, 1, 56 },
+                    { 57, 1, 57 },
+                    { 58, 1, 58 },
+                    { 59, 1, 59 },
+                    { 60, 1, 60 },
+                    { 61, 1, 61 }
                 });
 
             migrationBuilder.InsertData(
@@ -684,6 +781,16 @@ namespace ConectMaster.Migrations
                 column: "EstoqueId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_FormulariosRepresentantes_CriadoPorId",
+                table: "FormulariosRepresentantes",
+                column: "CriadoPorId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Frascos_FormularioRepresentantesId",
+                table: "Frascos",
+                column: "FormularioRepresentantesId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_PerfilPermissoes_PerfilId",
                 table: "PerfilPermissoes",
                 column: "PerfilId");
@@ -717,6 +824,11 @@ namespace ConectMaster.Migrations
                 name: "IX_UsuarioView_ViewId",
                 table: "UsuarioView",
                 column: "ViewId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Valvulas_FormularioRepresentantesId",
+                table: "Valvulas",
+                column: "FormularioRepresentantesId");
         }
 
         /// <inheritdoc />
@@ -741,6 +853,9 @@ namespace ConectMaster.Migrations
                 name: "EstoqueItens");
 
             migrationBuilder.DropTable(
+                name: "Frascos");
+
+            migrationBuilder.DropTable(
                 name: "LogsAuditoria");
 
             migrationBuilder.DropTable(
@@ -751,6 +866,9 @@ namespace ConectMaster.Migrations
 
             migrationBuilder.DropTable(
                 name: "UsuarioView");
+
+            migrationBuilder.DropTable(
+                name: "Valvulas");
 
             migrationBuilder.DropTable(
                 name: "Veiculos");
@@ -766,6 +884,9 @@ namespace ConectMaster.Migrations
 
             migrationBuilder.DropTable(
                 name: "Views");
+
+            migrationBuilder.DropTable(
+                name: "FormulariosRepresentantes");
 
             migrationBuilder.DropTable(
                 name: "Usuarios");

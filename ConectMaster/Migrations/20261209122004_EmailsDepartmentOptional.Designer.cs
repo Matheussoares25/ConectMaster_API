@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261202112140_AddCommercialPageViews")]
-    partial class AddCommercialPageViews
+    [Migration("20261209122004_EmailsDepartmentOptional")]
+    partial class EmailsDepartmentOptional
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1708,6 +1708,11 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
+                            Id = 39,
+                            Name = "visual.historicopedidos"
+                        },
+                        new
+                        {
                             Id = 18,
                             Name = "visual.adm"
                         },
@@ -1888,7 +1893,7 @@ namespace ConectMaster.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Departamentoid")
+                    b.Property<int?>("Departamentoid")
                         .HasColumnType("integer");
 
                     b.Property<string>("Email")
@@ -2104,9 +2109,7 @@ namespace ConectMaster.Migrations
                 {
                     b.HasOne("ConectMaster.Models.Financeiro.Departamento", "Departamento")
                         .WithMany()
-                        .HasForeignKey("Departamentoid")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Departamentoid");
 
                     b.Navigation("Departamento");
                 });

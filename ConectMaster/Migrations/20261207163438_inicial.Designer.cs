@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261201192037_AddComercialModule")]
-    partial class AddComercialModule
+    [Migration("20261207163438_inicial")]
+    partial class inicial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -171,7 +171,7 @@ namespace ConectMaster.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("FormularioRepresentantesId")
+                    b.Property<int?>("FormularioRepresentantesId")
                         .HasColumnType("integer");
 
                     b.Property<string>("Produto")
@@ -200,7 +200,7 @@ namespace ConectMaster.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("FormularioRepresentantesId")
+                    b.Property<int?>("FormularioRepresentantesId")
                         .HasColumnType("integer");
 
                     b.Property<string>("Produto")
@@ -805,6 +805,78 @@ namespace ConectMaster.Migrations
                             Id = 49,
                             PerfilId = 1,
                             PermissaoId = 49
+                        },
+                        new
+                        {
+                            Id = 50,
+                            PerfilId = 1,
+                            PermissaoId = 50
+                        },
+                        new
+                        {
+                            Id = 51,
+                            PerfilId = 1,
+                            PermissaoId = 51
+                        },
+                        new
+                        {
+                            Id = 52,
+                            PerfilId = 1,
+                            PermissaoId = 52
+                        },
+                        new
+                        {
+                            Id = 53,
+                            PerfilId = 1,
+                            PermissaoId = 53
+                        },
+                        new
+                        {
+                            Id = 54,
+                            PerfilId = 1,
+                            PermissaoId = 54
+                        },
+                        new
+                        {
+                            Id = 55,
+                            PerfilId = 1,
+                            PermissaoId = 55
+                        },
+                        new
+                        {
+                            Id = 56,
+                            PerfilId = 1,
+                            PermissaoId = 56
+                        },
+                        new
+                        {
+                            Id = 57,
+                            PerfilId = 1,
+                            PermissaoId = 57
+                        },
+                        new
+                        {
+                            Id = 58,
+                            PerfilId = 1,
+                            PermissaoId = 58
+                        },
+                        new
+                        {
+                            Id = 59,
+                            PerfilId = 1,
+                            PermissaoId = 59
+                        },
+                        new
+                        {
+                            Id = 60,
+                            PerfilId = 1,
+                            PermissaoId = 60
+                        },
+                        new
+                        {
+                            Id = 61,
+                            PerfilId = 1,
+                            PermissaoId = 61
                         });
                 });
 
@@ -895,6 +967,46 @@ namespace ConectMaster.Migrations
                         {
                             Id = 53,
                             Name = "Apagar formulários representantes"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Name = "Visualizar válvulas"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Name = "Criar válvulas"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Name = "Editar válvulas"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Name = "Apagar válvulas"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Name = "Visualizar frascos"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Name = "Criar frascos"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Name = "Editar frascos"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Name = "Apagar frascos"
                         },
                         new
                         {
@@ -1586,6 +1698,21 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
+                            Id = 37,
+                            Name = "visual.cadastrodevalvulasefrascos"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Name = "visual.formulariorepresentantes"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Name = "visual.historicopedidos"
+                        },
+                        new
+                        {
                             Id = 18,
                             Name = "visual.adm"
                         },
@@ -1862,9 +1989,7 @@ namespace ConectMaster.Migrations
                 {
                     b.HasOne("ConectMaster.Models.Comercial.FormularioRepresentantes", "FormularioRepresentantes")
                         .WithMany("Frascos")
-                        .HasForeignKey("FormularioRepresentantesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("FormularioRepresentantesId");
 
                     b.Navigation("FormularioRepresentantes");
                 });
@@ -1873,9 +1998,7 @@ namespace ConectMaster.Migrations
                 {
                     b.HasOne("ConectMaster.Models.Comercial.FormularioRepresentantes", "FormularioRepresentantes")
                         .WithMany("Valvulas")
-                        .HasForeignKey("FormularioRepresentantesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("FormularioRepresentantesId");
 
                     b.Navigation("FormularioRepresentantes");
                 });

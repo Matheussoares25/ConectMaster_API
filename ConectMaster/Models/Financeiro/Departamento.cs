@@ -12,7 +12,7 @@ namespace ConectMaster.Models.Financeiro
         public string Nome { get; set; }
 
         [MaxLength(500)]
-        public string Descricao { get; set; }
+        public string? Descricao { get; set; }
 
         public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
     }

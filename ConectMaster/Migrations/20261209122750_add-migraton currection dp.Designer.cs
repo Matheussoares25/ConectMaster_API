@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261202105458_CommercialCatalogItemsOptionalForm")]
-    partial class CommercialCatalogItemsOptionalForm
+    [Migration("20261209122750_add-migraton currection dp")]
+    partial class addmigratoncurrectiondp
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -410,7 +410,6 @@ namespace ConectMaster.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Descricao")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
@@ -1698,6 +1697,21 @@ namespace ConectMaster.Migrations
                         },
                         new
                         {
+                            Id = 37,
+                            Name = "visual.cadastrodevalvulasefrascos"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Name = "visual.formulariorepresentantes"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Name = "visual.historicopedidos"
+                        },
+                        new
+                        {
                             Id = 18,
                             Name = "visual.adm"
                         },
@@ -1878,7 +1892,7 @@ namespace ConectMaster.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Departamentoid")
+                    b.Property<int?>("Departamentoid")
                         .HasColumnType("integer");
 
                     b.Property<string>("Email")
@@ -1886,7 +1900,6 @@ namespace ConectMaster.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Responsavel")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -2094,9 +2107,7 @@ namespace ConectMaster.Migrations
                 {
                     b.HasOne("ConectMaster.Models.Financeiro.Departamento", "Departamento")
                         .WithMany()
-                        .HasForeignKey("Departamentoid")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Departamentoid");
 
                     b.Navigation("Departamento");
                 });

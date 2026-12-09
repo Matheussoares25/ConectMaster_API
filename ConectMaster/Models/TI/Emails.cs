@@ -11,9 +11,9 @@ namespace ConectMaster.Models.TI
 
         public string Email { get; set; }
 
-        public string Responsavel { get; set; }
+        public string? Responsavel { get; set; }
 
-        public int Departamentoid { get; set; }
+        public int? Departamentoid { get; set; }
 
         [ForeignKey(nameof(Departamentoid))]
         public Departamento? Departamento { get; set; }
