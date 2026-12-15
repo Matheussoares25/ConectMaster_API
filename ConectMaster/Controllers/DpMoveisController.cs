@@ -17,6 +17,7 @@ namespace ConectMaster.Controllers
         private const int MaxFileSize = 10 * 1024 * 1024;
 
         private readonly AppDbContext _context;
+       
 
         public DpMoveisController(AppDbContext context) => _context = context;
 

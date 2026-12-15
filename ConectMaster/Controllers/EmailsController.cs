@@ -89,6 +89,22 @@ namespace ConectMaster.Controllers
             return NoContent();
         }
 
+        [HttpPatch("{id:int}/status")]
+        public async Task<IActionResult> PachStatus(int id)
+        {
+            if (!User.TemPermissao("Editar emails"))
+                return Forbid();
+
+            var email = await _context.Emails.FirstOrDefaultAsync(item => item.Id == id);
+            if (email == null)
+                return NotFound();
+
+            email.Ativo = !email.Ativo;
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+        
+
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -115,7 +131,9 @@ namespace ConectMaster.Controllers
                 Email = email.Email,
                 Responsavel = email.Responsavel,
                 Departamentoid = email.Departamentoid,
-                Departamento = departamento
+                Departamento = departamento,
+                Ativo = email.Ativo
+
             };
 
         private async Task<string?> ValidateRequest(Emails request)

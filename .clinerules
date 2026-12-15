@@ -1,0 +1,28 @@
+# Regras
+se ja tem o caminho aqui, não rodar comando
+
+# Caminho das controllers
+ConectMaster\Controllers
+
+# Caminho Models
+# Caminho dos Models
+# Os modelos da aplicação estão organizados na pasta "Models" dentro do projeto ConectMaster.
+# Principais arquivos de modelo:
+# - Usuarios.cs (classe Usuarios) em C:\\Users\\ti2\\Documents\\ConectMaster_API\\ConectMaster\\Models\\Financeiro\\Usuarios.cs
+# - Outros modelos (ex.: Acesso, Veiculos, FormulariosRepresentantes, Frasco, Valvula, etc.) ficam nas subpastas de Models (Adversos, Comercial, Financeiro, TI).
+
+# Padrões:
+# - Controllers seguem a convenção \"NomeController\" e utilizam [Route(\"api/[controller]\")] + verbos HTTP.
+# - Modelos são POCOs com chaves primárias, chaves estrangeiras e atributos de validação (DataAnnotations).
+# - Todas as operações de acesso ao banco são async/await.
+# - DTOs (Request/Response) são usados para entrada/saída, com atributos de validação.
+# - Verificação de permissão via User.TemPermissao antes de executar lógica de negócio.
+# - Seed de dados (HasData) organizado no OnModelCreating do AppDbContext.
+# - Migrations versionadas e armazenadas em migrations/.
+
+# Observações:
+- AppDbContext em C:\\\\Users\\\\ti2\\\\Documents\\\\ConectMaster_API\\\\ConectMaster\\\\Bancodedados\\\\AppDbContext.cs
+- Modelo Usuarios em Models/Financeiro/Usuarios.cs, campos Id, Nome, Senha, Email, DepartamentoId (FK), PerfilId (FK).
+- Controller UsuariosController em Controllers/UsuariosController.cs, usa AppDbContext e verifica permissões via User.TemPermissao.
+- DTOs em namespace ConectMaster.DTOS (UsuarioDTO, UsuarioRequest, UsuarioResponse).
+- Subpastas de Models: Adversos, Comercial, Financeiro, TI contêm demais entidades.

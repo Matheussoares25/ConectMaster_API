@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     /// <inheritdoc />
-    public partial class inicial : Migration
+    public partial class suporteti : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -21,7 +21,7 @@ namespace ConectMaster.Migrations
                     Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Nome = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    Descricao = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
+                    Descricao = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
                     DataCriacao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
@@ -146,8 +146,9 @@ namespace ConectMaster.Migrations
                     Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Email = table.Column<string>(type: "text", nullable: false),
-                    Responsavel = table.Column<string>(type: "text", nullable: false),
-                    Departamentoid = table.Column<int>(type: "integer", nullable: false)
+                    Responsavel = table.Column<string>(type: "text", nullable: true),
+                    Departamentoid = table.Column<int>(type: "integer", nullable: true),
+                    Ativo = table.Column<bool>(type: "boolean", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -156,8 +157,7 @@ namespace ConectMaster.Migrations
                         name: "FK_Emails_Departamentos_Departamentoid",
                         column: x => x.Departamentoid,
                         principalTable: "Departamentos",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -414,6 +414,40 @@ namespace ConectMaster.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "SuporteTi",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    idUsuario = table.Column<int>(type: "integer", nullable: true),
+                    Nome = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: false),
+                    Email = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: false),
+                    Telefone = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: true),
+                    TipoProblema = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    Descricao = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: false),
+                    Status = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    DataCriacao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    DataAtualizacao = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    Resposta = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
+                    RespondidoPorId = table.Column<int>(type: "integer", nullable: true),
+                    DataResposta = table.Column<DateTime>(type: "timestamp with time zone", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_SuporteTi", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_SuporteTi_Usuarios_RespondidoPorId",
+                        column: x => x.RespondidoPorId,
+                        principalTable: "Usuarios",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_SuporteTi_Usuarios_idUsuario",
+                        column: x => x.idUsuario,
+                        principalTable: "Usuarios",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
                 name: "UsuarioView",
                 columns: table => new
                 {
@@ -583,7 +617,12 @@ namespace ConectMaster.Migrations
                     { 58, "Visualizar frascos" },
                     { 59, "Criar frascos" },
                     { 60, "Editar frascos" },
-                    { 61, "Apagar frascos" }
+                    { 61, "Apagar frascos" },
+                    { 62, "Apagar logs" },
+                    { 66, "Visualizar suporte ti" },
+                    { 67, "Responder suporte ti" },
+                    { 68, "Editar suporte ti" },
+                    { 69, "Apagar suporte ti" }
                 });
 
             migrationBuilder.InsertData(
@@ -629,7 +668,8 @@ namespace ConectMaster.Migrations
                     { 36, "visual.listadpmovel" },
                     { 37, "visual.cadastrodevalvulasefrascos" },
                     { 38, "visual.formulariorepresentantes" },
-                    { 39, "visual.historicopedidos" }
+                    { 39, "visual.historicopedidos" },
+                    { 40, "visual.suporterti" }
                 });
 
             migrationBuilder.InsertData(
@@ -697,7 +737,11 @@ namespace ConectMaster.Migrations
                     { 58, 1, 58 },
                     { 59, 1, 59 },
                     { 60, 1, 60 },
-                    { 61, 1, 61 }
+                    { 61, 1, 61 },
+                    { 62, 1, 66 },
+                    { 63, 1, 67 },
+                    { 64, 1, 68 },
+                    { 65, 1, 69 }
                 });
 
             migrationBuilder.InsertData(
@@ -742,7 +786,8 @@ namespace ConectMaster.Migrations
                     { 30, 1, 30 },
                     { 31, 1, 31 },
                     { 32, 1, 32 },
-                    { 33, 1, 33 }
+                    { 33, 1, 33 },
+                    { 100, 1, 40 }
                 });
 
             migrationBuilder.CreateIndex(
@@ -806,6 +851,16 @@ namespace ConectMaster.Migrations
                 column: "SolicitanteId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_SuporteTi_idUsuario",
+                table: "SuporteTi",
+                column: "idUsuario");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SuporteTi_RespondidoPorId",
+                table: "SuporteTi",
+                column: "RespondidoPorId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Usuarios_DepartamentoId",
                 table: "Usuarios",
                 column: "DepartamentoId");
@@ -863,6 +918,9 @@ namespace ConectMaster.Migrations
 
             migrationBuilder.DropTable(
                 name: "Servicos");
+
+            migrationBuilder.DropTable(
+                name: "SuporteTi");
 
             migrationBuilder.DropTable(
                 name: "UsuarioView");

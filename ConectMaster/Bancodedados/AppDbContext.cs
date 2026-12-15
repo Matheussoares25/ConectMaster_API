@@ -39,6 +39,7 @@ namespace ConectMaster.Bancodedados
         public DbSet<FormularioRepresentantes> FormulariosRepresentantes { get; set; }
         public DbSet<Valvula> Valvulas { get; set; }
         public DbSet<Frasco> Frascos { get; set; }
+        public DbSet<SuporteTi> SuporteTi { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -49,6 +50,8 @@ namespace ConectMaster.Bancodedados
                 new Views { Id = 1, Name = "visual.abrirchamado" },
                 new Views { Id = 2, Name = "visual.historicochamados" },
                 new Views { Id = 9, Name = "visual.logs"},
+                new Views { Id = 40, Name = "visual.suporterti" },
+                new Views { Id = 41, Name = "visual.historicosuporte" },
 
                 // ===== CHAMADOS COMPRAS =====
                 new Views { Id = 15, Name = "visual.abrirchamadocompras"},
@@ -116,6 +119,12 @@ namespace ConectMaster.Bancodedados
                 new Permissao { Id = 3, Name = "Editar chamados" },
                 new Permissao { Id = 4, Name = "Apagar chamados" },
 
+                // ===== SUPORTE TI (formulário público) =====
+                new Permissao { Id = 66, Name = "Visualizar suporte ti" },
+                new Permissao { Id = 67, Name = "Responder suporte ti" },
+                new Permissao { Id = 68, Name = "Editar suporte ti" },
+                new Permissao { Id = 69, Name = "Apagar suporte ti" },
+
                 // ===== COMERCIAL - FORMULÁRIOS REPRESENTANTES =====
                 new Permissao { Id = 50, Name = "Visualizar formulários representantes" },
                 new Permissao { Id = 51, Name = "Criar formulários representantes" },
@@ -158,6 +167,7 @@ namespace ConectMaster.Bancodedados
 
                 // ===== LOGS =====
                 new Permissao { Id = 48, Name = "Visualizar logs"},
+                new Permissao { Id = 62, Name = "Apagar logs"},
 
                 // ===== PERMISSÕES =====
                 new Permissao { Id = 5, Name = "Visualizar permissoes" },
@@ -273,7 +283,11 @@ namespace ConectMaster.Bancodedados
                 new PerfilPermissao { Id = 58, PerfilId = 1, PermissaoId = 58 },
                 new PerfilPermissao { Id = 59, PerfilId = 1, PermissaoId = 59 },
                 new PerfilPermissao { Id = 60, PerfilId = 1, PermissaoId = 60 },
-                new PerfilPermissao { Id = 61, PerfilId = 1, PermissaoId = 61 }
+                new PerfilPermissao { Id = 61, PerfilId = 1, PermissaoId = 61 },
+                new PerfilPermissao { Id = 62, PerfilId = 1, PermissaoId = 66 },
+                new PerfilPermissao { Id = 63, PerfilId = 1, PermissaoId = 67 },
+                new PerfilPermissao { Id = 64, PerfilId = 1, PermissaoId = 68 },
+                new PerfilPermissao { Id = 65, PerfilId = 1, PermissaoId = 69 }
             );
 
 
@@ -316,7 +330,9 @@ namespace ConectMaster.Bancodedados
                 new UsuarioView { Id = 30, ViewId = 30, UsuarioId = 1 },
                 new UsuarioView { Id = 31, ViewId = 31, UsuarioId = 1 },
                 new UsuarioView { Id = 32, ViewId = 32, UsuarioId = 1 },
-                new UsuarioView { Id = 33, ViewId = 33, UsuarioId = 1 }
+                new UsuarioView { Id = 33, ViewId = 33, UsuarioId = 1 },
+                new UsuarioView { Id = 34, ViewId = 40, UsuarioId = 1 },
+                new UsuarioView { Id = 35, ViewId = 41, UsuarioId = 1 }
             );
 
         }

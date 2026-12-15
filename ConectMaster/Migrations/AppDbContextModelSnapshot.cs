@@ -873,6 +873,30 @@ namespace ConectMaster.Migrations
                             Id = 61,
                             PerfilId = 1,
                             PermissaoId = 61
+                        },
+                        new
+                        {
+                            Id = 62,
+                            PerfilId = 1,
+                            PermissaoId = 66
+                        },
+                        new
+                        {
+                            Id = 63,
+                            PerfilId = 1,
+                            PermissaoId = 67
+                        },
+                        new
+                        {
+                            Id = 64,
+                            PerfilId = 1,
+                            PermissaoId = 68
+                        },
+                        new
+                        {
+                            Id = 65,
+                            PerfilId = 1,
+                            PermissaoId = 69
                         });
                 });
 
@@ -943,6 +967,26 @@ namespace ConectMaster.Migrations
                         {
                             Id = 4,
                             Name = "Apagar chamados"
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Name = "Visualizar suporte ti"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Name = "Responder suporte ti"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Name = "Editar suporte ti"
+                        },
+                        new
+                        {
+                            Id = 69,
+                            Name = "Apagar suporte ti"
                         },
                         new
                         {
@@ -1078,6 +1122,11 @@ namespace ConectMaster.Migrations
                         {
                             Id = 48,
                             Name = "Visualizar logs"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Name = "Apagar logs"
                         },
                         new
                         {
@@ -1556,6 +1605,18 @@ namespace ConectMaster.Migrations
                             Id = 33,
                             UsuarioId = 1,
                             ViewId = 33
+                        },
+                        new
+                        {
+                            Id = 34,
+                            UsuarioId = 1,
+                            ViewId = 40
+                        },
+                        new
+                        {
+                            Id = 35,
+                            UsuarioId = 1,
+                            ViewId = 41
                         });
                 });
 
@@ -1591,6 +1652,16 @@ namespace ConectMaster.Migrations
                         {
                             Id = 9,
                             Name = "visual.logs"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Name = "visual.suporterti"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Name = "visual.historicosuporte"
                         },
                         new
                         {
@@ -1889,6 +1960,9 @@ namespace ConectMaster.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
                     b.Property<int?>("Departamentoid")
                         .HasColumnType("integer");
 
@@ -1904,6 +1978,71 @@ namespace ConectMaster.Migrations
                     b.HasIndex("Departamentoid");
 
                     b.ToTable("Emails");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.TI.SuporteTi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("DataAtualizacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataResposta")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<int?>("RespondidoPorId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Resposta")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Telefone")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("TipoProblema")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int?>("idUsuario")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RespondidoPorId");
+
+                    b.HasIndex("idUsuario");
+
+                    b.ToTable("SuporteTi");
                 });
 
             modelBuilder.Entity("Usuarios", b =>
@@ -2107,6 +2246,21 @@ namespace ConectMaster.Migrations
                         .HasForeignKey("Departamentoid");
 
                     b.Navigation("Departamento");
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.TI.SuporteTi", b =>
+                {
+                    b.HasOne("Usuarios", "RespondidoPor")
+                        .WithMany()
+                        .HasForeignKey("RespondidoPorId");
+
+                    b.HasOne("Usuarios", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("idUsuario");
+
+                    b.Navigation("RespondidoPor");
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("Usuarios", b =>

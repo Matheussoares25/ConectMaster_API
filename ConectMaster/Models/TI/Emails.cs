@@ -17,5 +17,7 @@ namespace ConectMaster.Models.TI
 
         [ForeignKey(nameof(Departamentoid))]
         public Departamento? Departamento { get; set; }
+
+        public bool Ativo { get; set; }
     }
 }

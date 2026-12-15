@@ -48,5 +48,23 @@ namespace ConectMaster.Controllers
                 return StatusCode(500, new { error = ex.Message });
             }
         }
+
+        // DELETE: api/logs/{id}
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteLog(int id)
+        {
+            // Verifica permissão
+            if (!User.TemPermissao("Apagar logs"))
+                return Forbid();
+
+            var log = await _context.LogsAuditoria.FindAsync(id);
+            if (log == null)
+                return NotFound();
+
+            _context.LogsAuditoria.Remove(log);
+            await _context.SaveChangesAsync();
+
+            return NoContent();   // 204 No Content
+        }
     }
 }
