@@ -47,7 +47,7 @@ namespace ConectMaster.Controllers
         }
 
         [HttpGet("me")]
-        public async Task<ActionResult<IEnumerable<string>>> Me()
+        public async Task<ActionResult<IEnumerable<ViewComGrupoDto>>> Me()
         {
             try
             {
@@ -56,10 +56,17 @@ namespace ConectMaster.Controllers
                 var views = await _context.UsuarioView
                     .Where(pv => pv.UsuarioId == userId)
                     .Include(pv => pv.View)
-                    .Select(pv => pv.View.Name)
+                        .ThenInclude(v => v.GrupoView)
+                    .Select(pv => new ViewComGrupoDto
+                    {
+                        Id = pv.View.Id,
+                        Nome = pv.View.Name,
+                        NomeLimpo = pv.View.Name.Replace("visual.", ""),
+                        Grupo = pv.View.GrupoView?.NomeGrupo ?? string.Empty
+                    })
                     .ToListAsync();
 
-                return views;
+                return Ok(views);
             }
             catch (Exception ex)
             {

@@ -1633,215 +1633,315 @@ namespace ConectMaster.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<int?>("GrupoId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("GrupoId");
+
                     b.ToTable("Views");
+
+                    b.HasOne("ConectMaster.Models.Financeiro.GrupoView", "GrupoView")
+                        .WithMany("Views")
+                        .HasForeignKey("GrupoId");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Name = "visual.abrirchamado"
+                            Name = "visual.Abrir chamado Ti",
+                            GrupoId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Name = "visual.historicochamados"
+                            Name = "visual.Historico chamados Ti",
+                            GrupoId = 1
                         },
                         new
                         {
                             Id = 9,
-                            Name = "visual.logs"
+                            Name = "visual.logs",
+                            GrupoId = 1
                         },
                         new
                         {
                             Id = 40,
-                            Name = "visual.suporterti"
+                            Name = "visual.Suporte Ti",
+                            GrupoId = 1
                         },
                         new
                         {
                             Id = 41,
-                            Name = "visual.historicosuporte"
+                            Name = "visual.Historico Suporte Ti",
+                            GrupoId = 1
                         },
                         new
                         {
                             Id = 15,
-                            Name = "visual.abrirchamadocompras"
+                            Name = "visual.abrirchamadocompras",
+                            GrupoId = 2
                         },
                         new
                         {
                             Id = 16,
-                            Name = "visual.historicochamadocompras"
+                            Name = "visual.historicochamadocompras",
+                            GrupoId = 2
                         },
                         new
                         {
                             Id = 17,
-                            Name = "visual.historicostandby"
+                            Name = "visual.historicostandby",
+                            GrupoId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Name = "visual.ordemservico"
+                            Name = "visual.ordemservico",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 4,
-                            Name = "visual.painelcontrole"
+                            Name = "visual.painelcontrole",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 5,
-                            Name = "visual.abriruber"
+                            Name = "visual.abriruber",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 6,
-                            Name = "visual.geralusuarios"
+                            Name = "visual.geralusuarios",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 7,
-                            Name = "visual.permissoes"
+                            Name = "visual.permissoes",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 8,
-                            Name = "visual.relatorios"
+                            Name = "visual.relatorios",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 10,
-                            Name = "visual.configuracoes"
+                            Name = "visual.configuracoes",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 11,
-                            Name = "visual.servicosgeral"
+                            Name = "visual.servicosgeral",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 13,
-                            Name = "visual.estoques"
+                            Name = "visual.estoques",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 14,
-                            Name = "visual.departamentos"
+                            Name = "visual.departamentos",
+                            GrupoId = 3
                         },
                         new
                         {
                             Id = 12,
-                            Name = "visual.portaria"
+                            Name = "visual.portaria",
+                            GrupoId = 4
                         },
                         new
                         {
                             Id = 31,
-                            Name = "visual.portaria"
+                            Name = "visual.portaria",
+                            GrupoId = 4
                         },
                         new
                         {
                             Id = 33,
-                            Name = "visual.cadastroemail"
+                            Name = "visual.cadastroemail",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 34,
-                            Name = "visual.listaemails"
+                            Name = "visual.listaemails",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 35,
-                            Name = "visual.cadastrodpmovel"
+                            Name = "visual.cadastrodpmovel",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 36,
-                            Name = "visual.listadpmovel"
+                            Name = "visual.listadpmovel",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 32,
-                            Name = "visual.dpmoveis"
+                            Name = "visual.dpmoveis",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 37,
-                            Name = "visual.cadastrodevalvulasefrascos"
+                            Name = "visual.cadastrodevalvulasefrascos",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 38,
-                            Name = "visual.formulariorepresentantes"
+                            Name = "visual.formulariorepresentantes",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 39,
-                            Name = "visual.historicopedidos"
+                            Name = "visual.historicopedidos",
+                            GrupoId = 5
                         },
                         new
                         {
                             Id = 18,
-                            Name = "visual.adm"
+                            Name = "visual.adm",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 19,
-                            Name = "visual.compras"
+                            Name = "visual.compras",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 20,
-                            Name = "visual.ti"
+                            Name = "visual.ti",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 21,
-                            Name = "visual.sgdt"
+                            Name = "visual.sgdt",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 22,
-                            Name = "visual.representantes"
+                            Name = "visual.representantes",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 23,
-                            Name = "visual.comercial"
+                            Name = "visual.comercial",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 24,
-                            Name = "visual.im"
+                            Name = "visual.im",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 25,
-                            Name = "visual.limpeza"
+                            Name = "visual.limpeza",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 26,
-                            Name = "visual.qualidade"
+                            Name = "visual.qualidade",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 27,
-                            Name = "visual.pcp"
+                            Name = "visual.pcp",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 28,
-                            Name = "visual.fatum"
+                            Name = "visual.fatum",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 29,
-                            Name = "visual.expedicao"
+                            Name = "visual.expedicao",
+                            GrupoId = 6
                         },
                         new
                         {
                             Id = 30,
-                            Name = "visual.estoque"
+                            Name = "visual.estoque",
+                            GrupoId = 6
+                        });
+                });
+
+            modelBuilder.Entity("ConectMaster.Models.Financeiro.GrupoView", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("NomeGrupo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GrupoView");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            NomeGrupo = "CHAMADOS_TI"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            NomeGrupo = "CHAMADOS_COMPRAS"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            NomeGrupo = "CONFIGURACOES"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            NomeGrupo = "PORTARIA"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            NomeGrupo = "CADASTROS"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            NomeGrupo = "DEPARTAMENTOS"
                         });
                 });
 
