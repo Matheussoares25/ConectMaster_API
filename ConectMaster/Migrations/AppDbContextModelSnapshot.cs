@@ -1916,32 +1916,102 @@ namespace ConectMaster.Migrations
                         new
                         {
                             Id = 1,
-                            NomeGrupo = "CHAMADOS_TI"
+                            NomeGrupo = "Departamento adm"
                         },
                         new
                         {
                             Id = 2,
-                            NomeGrupo = "CHAMADOS_COMPRAS"
+                            NomeGrupo = "Departamento Comercial"
                         },
                         new
                         {
                             Id = 3,
-                            NomeGrupo = "CONFIGURACOES"
+                            NomeGrupo = "Departamento de comercio exterior"
                         },
                         new
                         {
                             Id = 4,
-                            NomeGrupo = "PORTARIA"
+                            NomeGrupo = "Departamento de compras"
                         },
                         new
                         {
                             Id = 5,
-                            NomeGrupo = "CADASTROS"
+                            NomeGrupo = "Estoque"
                         },
                         new
                         {
                             Id = 6,
-                            NomeGrupo = "DEPARTAMENTOS"
+                            NomeGrupo = "Expedicao"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            NomeGrupo = "Faturamento"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            NomeGrupo = "Gerência"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            NomeGrupo = "Inteligência de Mercado"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            NomeGrupo = "Limpeza"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            NomeGrupo = "Logistica"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            NomeGrupo = "Manutenção"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            NomeGrupo = "PCP"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            NomeGrupo = "Qualidade"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            NomeGrupo = "Representantes"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            NomeGrupo = "RH"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            NomeGrupo = "Segurança do Trabalho"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            NomeGrupo = "Sopro"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            NomeGrupo = "TI"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            NomeGrupo = "Válvulas"
                         });
                 });
 
@@ -2388,3 +2458,4 @@ namespace ConectMaster.Migrations
         }
     }
 }
+

@@ -47,67 +47,81 @@ namespace ConectMaster.Bancodedados
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<GrupoView>().HasData(
-                new GrupoView { Id = 1, NomeGrupo = "CHAMADOS_TI" },
-                new GrupoView { Id = 2, NomeGrupo = "CHAMADOS_COMPRAS" },
-                new GrupoView { Id = 3, NomeGrupo = "CONFIGURACOES" },
-                new GrupoView { Id = 4, NomeGrupo = "PORTARIA" },
-                new GrupoView { Id = 5, NomeGrupo = "CADASTROS" },
-                new GrupoView { Id = 6, NomeGrupo = "DEPARTAMENTOS" }
+                new GrupoView { Id = 1, NomeGrupo = "Departamento adm" },
+                new GrupoView { Id = 2, NomeGrupo = "Departamento Comercial" },
+                new GrupoView { Id = 3, NomeGrupo = "Departamento de comercio exterior" },
+                new GrupoView { Id = 4, NomeGrupo = "Departamento de compras" },
+                new GrupoView { Id = 5, NomeGrupo = "Estoque" },
+                new GrupoView { Id = 6, NomeGrupo = "Expedicao" },
+                new GrupoView { Id = 7, NomeGrupo = "Faturamento" },
+                new GrupoView { Id = 8, NomeGrupo = "Gerência" },
+                new GrupoView { Id = 9, NomeGrupo = "Inteligência de Mercado" },
+                new GrupoView { Id = 10, NomeGrupo = "Limpeza" },
+                new GrupoView { Id = 11, NomeGrupo = "Logistica" },
+                new GrupoView { Id = 12, NomeGrupo = "Manutenção" },
+                new GrupoView { Id = 13, NomeGrupo = "PCP" },
+                new GrupoView { Id = 14, NomeGrupo = "Qualidade" },
+                new GrupoView { Id = 15, NomeGrupo = "Representantes" },
+                new GrupoView { Id = 16, NomeGrupo = "RH" },
+                new GrupoView { Id = 17, NomeGrupo = "Segurança do Trabalho" },
+                new GrupoView { Id = 18, NomeGrupo = "Sopro" },
+                new GrupoView { Id = 19, NomeGrupo = "TI" },
+                new GrupoView { Id = 20, NomeGrupo = "Válvulas" }
             );
 
             modelBuilder.Entity<Views>().HasData(
                 // ===== CHAMADOS TI =====
-                new Views { Id = 1, Name = "visual.Abrir chamado Ti", GrupoId = 1 },
-                new Views { Id = 2, Name = "visual.Historico chamados Ti", GrupoId = 1 },
-                new Views { Id = 9, Name = "visual.logs", GrupoId = 1 },
-                new Views { Id = 40, Name = "visual.Suporte Ti", GrupoId = 1 },
-                new Views { Id = 41, Name = "visual.Historico Suporte Ti", GrupoId = 1 },
+                new Views { Id = 1, Name = "visual.Abrir chamado Ti", GrupoId = 19 },
+                new Views { Id = 2, Name = "visual.Historico chamados Ti", GrupoId = 19 },
+                new Views { Id = 9, Name = "visual.logs", GrupoId = 19 },
+                new Views { Id = 40, Name = "visual.Suporte Ti", GrupoId = 19 },
+                new Views { Id = 41, Name = "visual.Historico Suporte Ti", GrupoId = 19 },
 
                 // ===== CHAMADOS COMPRAS =====
-                new Views { Id = 15, Name = "visual.abrirchamadocompras", GrupoId = 2 },
-                new Views { Id = 16, Name = "visual.historicochamadocompras", GrupoId = 2 },
-                new Views { Id = 17, Name = "visual.historicostandby", GrupoId = 2 },
+                new Views { Id = 15, Name = "visual.abrirchamadocompras", GrupoId = 4 },
+                new Views { Id = 16, Name = "visual.historicochamadocompras", GrupoId = 4 },
+                new Views { Id = 17, Name = "visual.historicostandby", GrupoId = 4 },
 
                 // ===== CONFIGURAÇÕES E ADMIN =====
-                new Views { Id = 3, Name = "visual.ordemservico", GrupoId = 3 },
-                new Views { Id = 4, Name = "visual.painelcontrole", GrupoId = 3 },
-                new Views { Id = 5, Name = "visual.abriruber", GrupoId = 3 },
-                new Views { Id = 6, Name = "visual.geralusuarios", GrupoId = 3 },
-                new Views { Id = 7, Name = "visual.permissoes", GrupoId = 3 },
-                new Views { Id = 8, Name = "visual.relatorios", GrupoId = 3 },
-                new Views { Id = 10, Name = "visual.configuracoes", GrupoId = 3 },
-                new Views { Id = 11, Name = "visual.servicosgeral", GrupoId = 3 },
-                new Views { Id = 13, Name = "visual.estoques", GrupoId = 3 },
-                new Views { Id = 14, Name = "visual.departamentos", GrupoId = 3 },
+                new Views { Id = 3, Name = "visual.ordemservico", GrupoId = 1 },
+                new Views { Id = 4, Name = "visual.painelcontrole", GrupoId = 1 },
+                new Views { Id = 5, Name = "visual.abriruber", GrupoId = 1 },
+                new Views { Id = 6, Name = "visual.geralusuarios", GrupoId = 1 },
+                new Views { Id = 7, Name = "visual.permissoes", GrupoId = 1 },
+                new Views { Id = 8, Name = "visual.relatorios", GrupoId = 1 },
+                new Views { Id = 10, Name = "visual.configuracoes", GrupoId = 1 },
+                new Views { Id = 11, Name = "visual.servicosgeral", GrupoId = 1 },
+                new Views { Id = 13, Name = "visual.estoques", GrupoId = 5 },
+                new Views { Id = 14, Name = "visual.departamentos", GrupoId = 1 },
 
                 // ===== PORTARIA E ACESSOS =====
-                new Views { Id = 12, Name = "visual.portaria", GrupoId = 4 },
-                new Views { Id = 31, Name = "visual.portaria", GrupoId = 4 },
+                new Views { Id = 12, Name = "visual.portaria", GrupoId = 17 },
+                new Views { Id = 31, Name = "visual.portaria", GrupoId = 17 },
 
                 // ===== CADASTROS =====
-                new Views { Id = 33, Name = "visual.cadastroemail", GrupoId = 5 },
-                new Views { Id = 34, Name = "visual.listaemails", GrupoId = 5 },
+                new Views { Id = 33, Name = "visual.cadastroemail", GrupoId = 2 },
+                new Views { Id = 34, Name = "visual.listaemails", GrupoId = 2 },
                 new Views { Id = 35, Name = "visual.cadastrodpmovel", GrupoId = 5 },
                 new Views { Id = 36, Name = "visual.listadpmovel", GrupoId = 5 },
-                new Views { Id = 32, Name = "visual.dpmoveis", GrupoId = 5 },
-                new Views { Id = 37, Name = "visual.cadastrodevalvulasefrascos", GrupoId = 5 },
-                new Views { Id = 38, Name = "visual.formulariorepresentantes", GrupoId = 5 },
-                new Views { Id = 39, Name = "visual.historicopedidos", GrupoId = 5 },
+                new Views { Id = 32, Name = "visual.dpmoveis", GrupoId = 20 },
+                new Views { Id = 37, Name = "visual.cadastrodevalvulasefrascos", GrupoId = 20 },
+                new Views { Id = 38, Name = "visual.formulariorepresentantes", GrupoId = 15 },
+                new Views { Id = 39, Name = "visual.historicopedidos", GrupoId = 15 },
 
                 // ===== DEPARTAMENTOS (Acesso por Visão) =====
-                new Views { Id = 18, Name = "visual.adm", GrupoId = 6 },
-                new Views { Id = 19, Name = "visual.compras", GrupoId = 6 },
-                new Views { Id = 20, Name = "visual.ti", GrupoId = 6 },
-                new Views { Id = 21, Name = "visual.sgdt", GrupoId = 6 },
-                new Views { Id = 22, Name = "visual.representantes", GrupoId = 6 },
-                new Views { Id = 23, Name = "visual.comercial", GrupoId = 6 }, 
-                new Views { Id = 24, Name = "visual.im", GrupoId = 6 },
-                new Views { Id = 25, Name = "visual.limpeza", GrupoId = 6 },
-                new Views { Id = 26, Name = "visual.qualidade", GrupoId = 6 },
-                new Views { Id = 27, Name = "visual.pcp", GrupoId = 6 },
-                new Views { Id = 28, Name = "visual.fatum", GrupoId = 6 },
+                new Views { Id = 18, Name = "visual.adm", GrupoId = 2 },
+                new Views { Id = 19, Name = "visual.compras", GrupoId = 4 },
+                new Views { Id = 20, Name = "visual.ti", GrupoId = 19 },
+                new Views { Id = 21, Name = "visual.sgdt", GrupoId = 13 },
+                new Views { Id = 22, Name = "visual.representantes", GrupoId = 15 },
+                new Views { Id = 23, Name = "visual.comercial", GrupoId = 2 }, 
+                new Views { Id = 24, Name = "visual.im", GrupoId = 2 },
+                new Views { Id = 25, Name = "visual.limpeza", GrupoId = 10 },
+                new Views { Id = 26, Name = "visual.qualidade", GrupoId = 14 },
+                new Views { Id = 27, Name = "visual.pcp", GrupoId = 13 },
+                new Views { Id = 28, Name = "visual.fatum", GrupoId = 4 },
                 new Views { Id = 29, Name = "visual.expedicao", GrupoId = 6 },
-                new Views { Id = 30, Name = "visual.estoque", GrupoId = 6 }
+                new Views { Id = 30, Name = "visual.estoque", GrupoId = 5 }
             );
 
             modelBuilder.Entity<Views>()
