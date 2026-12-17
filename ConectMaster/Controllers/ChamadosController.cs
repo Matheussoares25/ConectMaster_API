@@ -131,7 +131,7 @@ namespace ConectMaster.Controllers
         }
 
         [HttpPut("{id}/fechar")]
-        public async Task<IActionResult> Fechar(int id, ChamadoDTO chamadoDTO)
+        public async Task<IActionResult> Fechar(int id)
         {
             if (!User.TemPermissao("Editar chamados"))
                 return Forbid();
@@ -143,9 +143,9 @@ namespace ConectMaster.Controllers
 
                 var statusAnterior = chamado.Status;
 
-                chamado.Status = chamadoDTO.Status;
+                chamado.Status = "Fechado";
                 chamado.DataFechamento = DateTime.UtcNow;
-                chamado.DataAlteracao = DateTime.UtcNow ;
+                chamado.DataAlteracao = DateTime.UtcNow;
 
                 _context.Chamados.Update(chamado);
                 await _context.SaveChangesAsync();

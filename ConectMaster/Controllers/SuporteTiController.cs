@@ -46,6 +46,22 @@ namespace ConectMaster.Controllers
                 _context.SuporteTi.Add(suporte);
                 await _context.SaveChangesAsync();
 
+                // Envia e-mail de confirmação (não bloqueia a resposta, mas tenta enviar)
+                try
+                {
+                    await Helpers.EmailHelper.EnviarConfirmacaoSuporteAsync(
+                        destinatario: dto.Email,
+                        nome: dto.Nome,
+                        protocolo: suporte.Id,
+                        tipoProblema: dto.TipoProblema,
+                        descricao: dto.Descricao
+                    );
+                }
+                catch
+                {
+                    // Falha no e-mail não deve impedir o cadastro do suporte
+                }
+
                 // Log de auditoria
                 try
                 {
@@ -135,6 +151,23 @@ namespace ConectMaster.Controllers
                 _context.SuporteTi.Update(suporte);
                 await _context.SaveChangesAsync();
 
+                // Envia e-mail de resposta ao solicitante
+                try
+                {
+                    await Helpers.EmailHelper.EnviarRespostaSuporteAsync(
+                        destinatario: suporte.Email,
+                        nome: suporte.Nome,
+                        protocolo: suporte.Id,
+                        resposta: dto.Resposta,
+                        status: dto.Status,
+                        respondidoPor: User.GetName()
+                    );
+                }
+                catch
+                {
+                    // Falha no e-mail não impede a resposta
+                }
+
                 // Log de auditoria
                 try
                 {
@@ -187,6 +220,22 @@ namespace ConectMaster.Controllers
 
                 _context.SuporteTi.Update(suporte);
                 await _context.SaveChangesAsync();
+
+                // Envia e-mail de aviso de mudança de status
+                try
+                {
+                    await Helpers.EmailHelper.EnviarAlteracaoStatusSuporteAsync(
+                        destinatario: suporte.Email,
+                        nome: suporte.Nome,
+                        protocolo: suporte.Id,
+                        statusAnterior: statusAnterior,
+                        statusNovo: dto.Status
+                    );
+                }
+                catch
+                {
+                    // Falha no e-mail não impede a alteração de status
+                }
 
                 // Log de auditoria
                 try
