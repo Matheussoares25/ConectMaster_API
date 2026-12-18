@@ -34,7 +34,10 @@ namespace ConectMaster.Controllers
                         UsuarioId = uv.UsuarioId,
                         UsuarioNome = uv.Usuario!.Nome,
                         ViewId = uv.ViewId,
-                        ViewNome = uv.View!.Name
+                        ViewNome = uv.View!.Name,
+                        GrupoNome = uv.View.GrupoView != null
+                            ? uv.View.GrupoView.NomeGrupo
+                            : string.Empty
                     })
                     .ToListAsync();
 
@@ -47,7 +50,7 @@ namespace ConectMaster.Controllers
         }
 
         [HttpGet("me")]
-        public async Task<ActionResult<IEnumerable<ViewComGrupoDto>>> Me()
+        public async Task<IActionResult> Me()
         {
             try
             {
@@ -62,11 +65,21 @@ namespace ConectMaster.Controllers
                         Id = pv.View.Id,
                         Nome = pv.View.Name,
                         NomeLimpo = pv.View.Name.Replace("visual.", ""),
-                        Grupo = pv.View.GrupoView?.NomeGrupo ?? string.Empty
+                        Grupo = pv.View.GrupoView != null
+                            ? pv.View.GrupoView.NomeGrupo
+                            : string.Empty
                     })
                     .ToListAsync();
 
-                return Ok(views);
+                var viewsPorGrupo = views
+                    .GroupBy(view => view.Grupo)
+                    .Select(grupo => new
+                    {
+                        Grupo = grupo.Key,
+                        Views = grupo.ToList()
+                    });
+
+                return Ok(viewsPorGrupo);
             }
             catch (Exception ex)
             {

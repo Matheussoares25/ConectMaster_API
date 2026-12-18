@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ConectMaster.Migrations
 {
     /// <inheritdoc />
-    public partial class suporteti : Migration
+    public partial class correcaonomesT : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -41,6 +41,19 @@ namespace ConectMaster.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Estoques", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "GrupoView",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    NomeGrupo = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_GrupoView", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -99,19 +112,6 @@ namespace ConectMaster.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Veiculos", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Views",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Views", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -180,6 +180,25 @@ namespace ConectMaster.Migrations
                         principalTable: "Estoques",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Views",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    GrupoId = table.Column<int>(type: "integer", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Views", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Views_GrupoView_GrupoId",
+                        column: x => x.GrupoId,
+                        principalTable: "GrupoView",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -548,6 +567,33 @@ namespace ConectMaster.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "GrupoView",
+                columns: new[] { "Id", "NomeGrupo" },
+                values: new object[,]
+                {
+                    { 1, "Departamento adm" },
+                    { 2, "Departamento Comercial" },
+                    { 3, "Departamento de comercio exterior" },
+                    { 4, "Departamento de compras" },
+                    { 5, "Estoque" },
+                    { 6, "Expedicao" },
+                    { 7, "Faturamento" },
+                    { 8, "Gerência" },
+                    { 9, "Inteligência de Mercado" },
+                    { 10, "Limpeza" },
+                    { 11, "Logistica" },
+                    { 12, "Manutenção" },
+                    { 13, "PCP" },
+                    { 14, "Qualidade" },
+                    { 15, "Representantes" },
+                    { 16, "RH" },
+                    { 17, "Segurança do Trabalho" },
+                    { 18, "Sopro" },
+                    { 19, "TI" },
+                    { 20, "Válvulas" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "Perfis",
                 columns: new[] { "Id", "Name" },
                 values: new object[] { 1, "Administrador" });
@@ -623,53 +669,6 @@ namespace ConectMaster.Migrations
                     { 67, "Responder suporte ti" },
                     { 68, "Editar suporte ti" },
                     { 69, "Apagar suporte ti" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Views",
-                columns: new[] { "Id", "Name" },
-                values: new object[,]
-                {
-                    { 1, "visual.abrirchamado" },
-                    { 2, "visual.historicochamados" },
-                    { 3, "visual.ordemservico" },
-                    { 4, "visual.painelcontrole" },
-                    { 5, "visual.abriruber" },
-                    { 6, "visual.geralusuarios" },
-                    { 7, "visual.permissoes" },
-                    { 8, "visual.relatorios" },
-                    { 9, "visual.logs" },
-                    { 10, "visual.configuracoes" },
-                    { 11, "visual.servicosgeral" },
-                    { 12, "visual.portaria" },
-                    { 13, "visual.estoques" },
-                    { 14, "visual.departamentos" },
-                    { 15, "visual.abrirchamadocompras" },
-                    { 16, "visual.historicochamadocompras" },
-                    { 17, "visual.historicostandby" },
-                    { 18, "visual.adm" },
-                    { 19, "visual.compras" },
-                    { 20, "visual.ti" },
-                    { 21, "visual.sgdt" },
-                    { 22, "visual.representantes" },
-                    { 23, "visual.comercial" },
-                    { 24, "visual.im" },
-                    { 25, "visual.limpeza" },
-                    { 26, "visual.qualidade" },
-                    { 27, "visual.pcp" },
-                    { 28, "visual.fatum" },
-                    { 29, "visual.expedicao" },
-                    { 30, "visual.estoque" },
-                    { 31, "visual.portaria" },
-                    { 32, "visual.dpmoveis" },
-                    { 33, "visual.cadastroemail" },
-                    { 34, "visual.listaemails" },
-                    { 35, "visual.cadastrodpmovel" },
-                    { 36, "visual.listadpmovel" },
-                    { 37, "visual.cadastrodevalvulasefrascos" },
-                    { 38, "visual.formulariorepresentantes" },
-                    { 39, "visual.historicopedidos" },
-                    { 40, "visual.suporterti" }
                 });
 
             migrationBuilder.InsertData(
@@ -750,6 +749,54 @@ namespace ConectMaster.Migrations
                 values: new object[] { 1, null, "t@t", "Administrador", 1, null, "AQAAAAIAAYagAAAAEBhxfQXBjzd7Zew0DoNJHGyZ87fJz7R+Rsuc9HydmTynN4zRgF1Yrp0TTRK33keI7g==", null });
 
             migrationBuilder.InsertData(
+                table: "Views",
+                columns: new[] { "Id", "GrupoId", "Name" },
+                values: new object[,]
+                {
+                    { 1, 19, "visual.Abrir chamado Ti" },
+                    { 2, 19, "visual.Historico chamados Ti" },
+                    { 3, 1, "visual.ordemservico" },
+                    { 4, 1, "visual.painelcontrole" },
+                    { 5, 1, "visual.abriruber" },
+                    { 6, 1, "visual.geralusuarios" },
+                    { 7, 1, "visual.permissoes" },
+                    { 8, 1, "visual.relatorios" },
+                    { 9, 19, "visual.logs" },
+                    { 10, 1, "visual.configuracoes" },
+                    { 11, 1, "visual.servicosgeral" },
+                    { 12, 17, "visual.portaria" },
+                    { 13, 5, "visual.estoques" },
+                    { 14, 1, "visual.departamentos" },
+                    { 15, 4, "visual.abrirchamadocompras" },
+                    { 16, 4, "visual.historicochamadocompras" },
+                    { 17, 4, "visual.historicostandby" },
+                    { 18, 2, "visual.adm" },
+                    { 19, 4, "visual.compras" },
+                    { 20, 19, "visual.ti" },
+                    { 21, 13, "visual.sgdt" },
+                    { 22, 15, "visual.representantes" },
+                    { 23, 2, "visual.comercial" },
+                    { 24, 2, "visual.im" },
+                    { 25, 10, "visual.limpeza" },
+                    { 26, 14, "visual.qualidade" },
+                    { 27, 13, "visual.pcp" },
+                    { 28, 4, "visual.fatum" },
+                    { 29, 6, "visual.expedicao" },
+                    { 30, 5, "visual.estoque" },
+                    { 31, 17, "visual.portaria" },
+                    { 32, 20, "visual.dpmoveis" },
+                    { 33, 2, "visual.cadastroemail" },
+                    { 34, 2, "visual.listaemails" },
+                    { 35, 5, "visual.cadastrodpmovel" },
+                    { 36, 5, "visual.listadpmovel" },
+                    { 37, 20, "visual.cadastrodevalvulasefrascos" },
+                    { 38, 15, "visual.formulariorepresentantes" },
+                    { 39, 15, "visual.historicopedidos" },
+                    { 40, 19, "visual.Suporte Ti" },
+                    { 41, 19, "visual.Historico Suporte Ti" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "UsuarioView",
                 columns: new[] { "Id", "UsuarioId", "ViewId" },
                 values: new object[,]
@@ -787,7 +834,8 @@ namespace ConectMaster.Migrations
                     { 31, 1, 31 },
                     { 32, 1, 32 },
                     { 33, 1, 33 },
-                    { 100, 1, 40 }
+                    { 34, 1, 40 },
+                    { 35, 1, 41 }
                 });
 
             migrationBuilder.CreateIndex(
@@ -884,6 +932,11 @@ namespace ConectMaster.Migrations
                 name: "IX_Valvulas_FormularioRepresentantesId",
                 table: "Valvulas",
                 column: "FormularioRepresentantesId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Views_GrupoId",
+                table: "Views",
+                column: "GrupoId");
         }
 
         /// <inheritdoc />
@@ -945,6 +998,9 @@ namespace ConectMaster.Migrations
 
             migrationBuilder.DropTable(
                 name: "FormulariosRepresentantes");
+
+            migrationBuilder.DropTable(
+                name: "GrupoView");
 
             migrationBuilder.DropTable(
                 name: "Usuarios");

@@ -19,6 +19,7 @@ namespace ConectMaster.DTOS
         public string? UsuarioNome { get; set; }
         public int ViewId { get; set; }
         public string? ViewNome { get; set; }
+        public string GrupoNome { get; set; } = string.Empty;
     }
 
     public class ViewComGrupoDto
